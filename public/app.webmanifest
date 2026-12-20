@@ -1,0 +1,8 @@
+{
+ "name":"零号电台 · RADIO ZERO","short_name":"零号电台","lang":"zh-CN",
+ "description":"在一座废弃的太空信号站，收听遥远星球的风雨与音乐。",
+ "id":"./","start_url":"./","scope":"./","display":"standalone",
+ "theme_color":"#11161d","background_color":"#090e15",
+ "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}],
+ "shortcuts":[{"name":"零号空间站","url":"./#ch=home"},{"name":"高墙之外","url":"./#ch=wall"},{"name":"暮鲸回游","url":"./#ch=whales"}]
+}
