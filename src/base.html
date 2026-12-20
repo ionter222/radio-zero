@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>零号电台 · RADIO ZERO</title>
+<meta name="theme-color" content="#11161d"><meta name="description" content="在一座废弃的太空信号站，收听遥远星球的风雨与音乐。">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="零号电台">
+<link rel="icon" type="image/png" href="ICON32">
+<!--WEBAPP-->
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060c17;color:#fffaf0;font-family:system-ui,"Microsoft Yahei",sans-serif;--a:#ffb366;--pad:5vw;user-select:none;overflow:hidden}#sky,#sky img,video,#fx,.veil,.scan{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}video{transition:opacity 1s}#sky img,video{object-position:var(--pos,50%) center}.veil{background:linear-gradient(#030716bd,transparent 20%,transparent 41%,#070c1890 64%,#060914f7 100%),linear-gradient(80deg,#04091666,transparent 52%);transition:.5s}.scan{background:repeating-linear-gradient(transparent 0 2px,#0e09201c 2px 3px)}.none{display:none!important}button{border:none;font:inherit;background:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0;min-width:40px;height:42px;border-radius:14px;transition:.18s;white-space:nowrap;touch-action:manipulation}button:hover{background:#ffffff19;color:var(--a)}button:active{transform:scale(.95)}button:focus-visible{outline:2px solid var(--a)}svg{width:21px;height:21px;display:block;flex-shrink:0}.mono,small,time{font-family:monospace}.copy strong{font-size:15px;letter-spacing:.5px;font-weight:500;display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.copy small{display:block;color:#b8becd;font-size:12px;margin-top:6px}.push{flex:1}.vol{gap:4px}.tools{gap:10px}input[type=range]{appearance:none;width:100%;height:22px;cursor:pointer;margin:0;background:transparent;--pct:50%}input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(to right,var(--a) var(--pct),#fff3 var(--pct))}input[type=range]::-webkit-slider-thumb{appearance:none;width:11px;height:11px;background:white;border-radius:50%;margin-top:-4px}input[type=range]::-moz-range-track{height:3px;background:#fff4}input[type=range]::-moz-range-thumb{border:none;background:var(--a)}.active{color:var(--a)!important}dialog{color:inherit;width:min(406px,94vw);background:#0b1423ef;border:1px solid #b3d1ed3b;border-radius:22px;backdrop-filter:blur(26px);padding:22px;max-height:86dvh;box-shadow:0 28px 90px #0008}dialog::backdrop{background:#04061066}dialog h2{font-size:19px;margin:0;letter-spacing:2px;font-weight:550}dialog small{color:var(--a);letter-spacing:1px}.between{justify-content:space-between}#body{margin-top:13px}.chan{display:flex;width:100%;padding:9px;gap:14px;justify-content:start;height:auto;text-align:left}.chan img{width:88px;aspect-ratio:1.65;object-fit:cover;border-radius:8px}.chan.selected{background:#ffbc7617;box-shadow:inset 0 0 0 1px #ffbd7644}.chan small{font-size:11px}.chan svg{margin-left:auto;color:var(--a)}.group{display:flex;gap:7px;margin:13px 0 18px;flex-wrap:wrap}.group button,.action{border-radius:11px;padding:0 14px;background:#ffffff10;font-size:14px}.action{min-width:100%;margin-top:10px}.primary{background:var(--a);color:#111928}.primary:hover{background:#ffd096;color:#111928}.section{font-size:14px;padding:10px 0;line-height:1.9;border-bottom:1px solid #ffffff19}.section span{color:#afbcca}.big{font-size:52px;text-align:center;color:var(--a);margin:18px auto}p{font-size:14px;line-height:2;color:#d2dbe1}#toast{position:fixed;left:50%;top:18%;transform:translateX(-50%);font-size:14px;border-radius:20px;padding:11px 20px;background:#101823eb;pointer-events:none;opacity:0;transition:.22s;white-space:nowrap}.preview{width:100%;border-radius:13px}.mini{font-size:12px;color:#babfcc}
+html,body{height:100%;overscroll-behavior:none;touch-action:none}
+.veil{display:none}dialog{touch-action:pan-y;overscroll-behavior:contain}
+main{position:fixed;bottom:0;left:50%;width:min(758px,95vw);padding-bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,var(--y,0px));transition:transform .38s cubic-bezier(.22,.8,.22,1);touch-action:none}
+main.drag{transition:none}
+#grip{display:flex;width:130px;margin:auto;height:44px;cursor:grab;flex-direction:column;gap:3px;filter:drop-shadow(0 1px 3px #000);background:transparent}
+#grip:before{content:"";width:48px;height:4px;background:#fff9e8cd;border-radius:8px}
+#grip:after{content:"";width:8px;height:8px;border-right:1.6px solid #fff9e8;border-bottom:1.6px solid #fff9e8;transform:rotate(45deg)}
+.fold #grip{flex-direction:column-reverse;animation:fade 1s 2s both}
+.fold #grip:after{transform:rotate(225deg)}
+.fold #grip:hover,.fold #grip:focus-visible{animation:none}
+@keyframes fade{to{opacity:0}}
+main{width:min(1160px,98vw);padding:0;--a:#ffb76a;filter:drop-shadow(0 -6px 15px #04030c77)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated;opacity:0}
+#grip{margin-bottom:-9px;position:relative;z-index:4;height:34px;filter:none}
+#grip:before{position:absolute;bottom:0;width:124px;height:24px;border-radius:0;background:#484141;clip-path:polygon(0 100%,16% 0,84% 0,100% 100%);border-top:2px solid #a3815e}
+#grip:after{z-index:1;width:10px;height:10px;border-color:#f7c989;transform:scaleY(.55) rotate(45deg)}
+#bar{position:relative;background:#191b22;padding:9px 9px 0;clip-path:polygon(0 32px,32px 0,calc(100% - 32px) 0,100% 32px,100% 100%,0 100%);border-top:3px solid #b09070;box-shadow:inset 0 4px #574842,inset 0 6px #18151a}
+.deck{display:grid;grid-template-columns:148px minmax(0,1fr) 182px;align-items:center;gap:15px;padding:12px 21px max(17px,env(safe-area-inset-bottom));background:#343237;clip-path:polygon(0 24px,24px 0,calc(100% - 24px) 0,100% 24px,100% 100%,0 100%);position:relative}
+.deck:after{content:'';pointer-events:none;position:absolute;inset:0;background:var(--dust);opacity:.14;mix-blend-mode:overlay}
+.deck:before{content:'';position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;background:repeating-linear-gradient(0deg,#fff1 0 1px,transparent 1px 3px);opacity:.3}
+.identity{display:flex;gap:8px;align-items:center;font-size:16px;letter-spacing:2px;font-weight:bold;color:#ebd5ad}
+.identity small{display:block;font:10px monospace;letter-spacing:2px;margin-top:4px}
+.identity svg{width:41px;height:41px;color:#e6a460}
+.badge{display:grid;gap:15px}
+.meter{display:flex;align-items:center;justify-content:space-between;flex-direction:column;position:relative;background:#181714;border:3px solid #16171b;box-shadow:0 1px #826e57,inset 0 0 14px #0009;color:#d89a54;padding:2px}
+.meter small{font-size:9px;letter-spacing:2px}
+#trace{width:100%;height:43px}
+.crt{display:grid;grid-template-columns:minmax(0,1fr) 185px;background:#100f0e;color:#ffbf77;text-shadow:0 0 7px #f7933266;border:5px solid #121217;box-shadow:0 1px #947759,0 -2px #232027,inset 0 0 20px #02040d;border-radius:10px;position:relative}
+.crt:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#02020320 0 1px,transparent 1px 3px),radial-gradient(ellipse,#e4741710,transparent 88%)}
+#dial{height:146px;touch-action:none;cursor:crosshair}
+#dial canvas{width:100%;height:100%;display:block}
+.rx{border-left:1px solid #89512680;margin:12px 0;padding:0 16px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.topline,.strength,.row{display:flex;align-items:center;justify-content:space-between}
+.topline{font:11px monospace;letter-spacing:1.5px;color:#da9957}
+#sig{color:#fcce94}
+#log,#knob{color:inherit;border-radius:0;height:auto;justify-content:start;text-shadow:inherit}
+#name{font-size:20px;letter-spacing:1.6px}.arrow{color:#e19145;font-size:13px}
+#knob{font:12px monospace;cursor:ew-resize;gap:5px}
+#freq{font:30px monospace;letter-spacing:1px}
+.strength{gap:6px;font-size:11px;color:#dda560}
+.strength i{width:48px;height:10px;position:relative;background:#472d1b;mask:repeating-linear-gradient(90deg,#000 0 4px,transparent 4px 6px)}
+.strength i:after{content:'';position:absolute;inset:0 auto 0 0;width:var(--power);background:#ffb659}
+.keys{display:grid;gap:7px;grid-template-columns:repeat(3,1fr)}
+.keys button{border-radius:2px;font:13px system-ui;background:#c5b89f;color:#231f1f;letter-spacing:1px;box-shadow:inset 0 2px #f1e1bf,inset 0 -3px #8c806f,0 3px #16151b,0 0 0 2px #201f23}
+.keys button:active{transform:translateY(2px)}.keys button:hover{filter:brightness(1.15)}
+.keys button.active{color:#832d0b!important;background:#ffcd84}
+#list{grid-column:span 2}
+#play{grid-column:span 3;background:#df793d;color:#241910;box-shadow:inset 0 2px #ffb369,inset 0 -3px #9c4828,0 3px #17151b,0 0 0 2px #201f23;letter-spacing:3px;font-weight:650;height:46px}
+#play i{width:8px;height:8px;background:#603220;box-shadow:0 0 0 2px #9a4824;border-radius:50%}.on #play i{background:#ffefb9;box-shadow:0 0 9px #fff596}
+#song{display:none}
+dialog{border-radius:4px;background:#151619fa;border:2px solid #71553c;backdrop-filter:none;color:#ecd4ac}
+dialog button,.chan,.chan img,.action,.preview,.group button{border-radius:2px}
+@media(max-width:1000px){.badge{display:none}.deck{grid-template-columns:1fr 170px;padding:12px}.crt{grid-template-columns:minmax(0,1fr) 155px}.rx{padding:0 9px}#name{font-size:17px}}
+@media(max-width:785px){
+main{width:100%}.deck{display:block;padding:9px 8px max(12px,env(safe-area-inset-bottom))}#bar{padding:5px 4px 0}
+.crt{display:flex;flex-direction:column-reverse}.rx{flex-direction:row;align-items:center;margin:0 8px;padding:0;height:45px;border:0;border-bottom:1px solid #72401b85}
+.topline{flex-direction:column;gap:2px;font-size:9px}.strength{flex-direction:column-reverse;gap:3px;font-size:9px}.strength i{height:5px;width:36px}
+#dial{height:119px}#freq{font-size:19px}#name{font-size:15px;letter-spacing:1px}.arrow{display:none}#knob{font-size:9px;gap:2px}
+.keys{margin:10px 4px 0;grid-template-columns:1.7fr repeat(5,1fr);gap:5px}
+.keys button,#play{font-size:12px;letter-spacing:0;min-width:0;height:41px;gap:4px}
+#play,#list{grid-column:auto}#play i{width:5px;height:5px}#list{font-size:0}#list:after{content:'台表';font-size:12px}
+}
+@media(max-width:365px){.strength{display:none}.keys button,#play{font-size:10px}}
+@media(max-height:475px){#dial{height:92px}.deck{padding-block:5px}.keys button,#play{height:32px}.rx{margin-block:3px}#freq{font-size:20px}.badge{gap:3px}#trace{height:28px}#grip{height:28px}.crt{min-height:102px}}
+@media(max-width:785px) and (max-height:475px){.rx{height:30px}#dial{height:84px}.keys{margin-top:4px}}
+#list{grid-column:auto}#band{background:#ffca7b;font-weight:600}
+@media(max-width:785px){.keys{grid-template-columns:1.55fr 1.22fr repeat(5,1fr);gap:4px}.keys button,#play{letter-spacing:0;font-size:11px}#list{font-size:11px}#list:after{display:none}}
+@media(max-width:370px){.keys button,#play,#list{font-size:10px}#play i{display:none}}
+@media(min-width:786px){#play{grid-column:span 2;letter-spacing:1px}}
+@media(max-width:785px){.keys{grid-template-columns:1.6fr 1fr 1.34fr repeat(5,1fr);gap:3px}.keys button,#play,#list{font-size:clamp(9px,2.65vw,12px);padding:0 1px;white-space:nowrap}#play i{display:none}}
+#scanKey{background:#ffcb7d;font-weight:700}#scanKey.active{background:#ee904c}
+.keys button:disabled{opacity:.52}
+.memo,.silent{border-left:2px solid #be864d;padding:7px 12px;background:#c9904510;margin:9px 0}
+.memo p,.silent p{font-size:13px;line-height:1.7;margin:5px 0;color:#d4bc9d;white-space:normal}
+.silent{border-color:#836e59;background:#ffffff05}.silent small{color:#d29168;font:11px monospace}.silent strong{display:block;margin-top:5px}
+#toast{z-index:8;max-width:96vw;font-size:13px}
+#modal>.row:first-child{position:sticky;top:-22px;background:#151619;z-index:3;margin:-12px -8px 0;padding:12px 8px 8px;border-bottom:1px solid #71553c66}#lamp{position:fixed;bottom:max(15px,env(safe-area-inset-bottom));right:16px;z-index:9;height:38px;padding:0 13px;background:#171d20ed;color:#b6fae6;border:1px solid #649e98;border-radius:3px;font:12px monospace;letter-spacing:1px}
+#lamp[hidden],body:has(main:not(.fold)) #lamp{display:none}
+.carrier #scanKey{background:#99e5d1;color:#162424;box-shadow:0 0 12px #58cfb879,inset 0 -3px #5fa998}
+#lamp:before,.carrier #scanKey:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#147060;box-shadow:0 0 8px #70ffe3;margin-right:3px}
+#lamp:before{background:#96ffe7}
+@media(max-width:500px){.carrier #scanKey:before{display:none}}
+#snow{image-rendering:auto}
+.lost{display:block;width:100%;height:auto;text-align:left;white-space:normal}
+.lost:hover,.lost.tuned,.record[aria-pressed=true]{background:#f1ae6221;border-left:2px solid #ffb665}
+#texture{background:#292327;color:#ffcb95;padding:10px;border:1px solid #84623d}
+.record{display:flex;width:100%;padding:9px 11px;text-align:left;height:auto;justify-content:space-between;border-bottom:1px solid #fbd39f1c;white-space:normal}
+.record b,.record small{display:block;font-weight:400}
+.record small{color:#bfaa95;margin-top:4px;font-size:11px}
+.record span,#trackNow{overflow:hidden;text-overflow:ellipsis}
+#trackNow{max-width:65%}
+#body .audioStrip{padding:5px 0;line-height:1.45}#body .audioStrip input{display:block;height:26px}#body .wxHint{display:block;margin-top:9px;color:#b7a58e}
+#body .recordTools{display:flex;gap:6px;position:sticky;top:0;background:#161619;padding:6px 0;z-index:2}
+.recordTools button{flex:1;background:#ffffff0a;font-size:13px}
+#body .shelves{gap:5px;margin:12px 0}
+#body .shelves button{height:32px;padding:0 10px;border:1px solid #95714a55;background:#191816;color:#c5af90;font-size:13px}
+#body .shelves button[aria-pressed=true]{color:#ffcb81;border-color:#d59147;background:#412c1c}
+#body .discCredits{font-size:12px;line-height:1.65;overflow-wrap:anywhere;color:#bfaa95;margin:20px 0 6px}
+#body .discCredits summary{color:#f7be7d;cursor:pointer;font-size:14px}
+#body .record small{font-size:12px;line-height:1.5}
+#body a{color:#f9c88b}
+#desk{position:fixed;inset:0;pointer-events:none;touch-action:none}
+#desk button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border-radius:42%;border:0;background:none}
+#desk button:is(:hover,:focus-visible){outline:1px solid #ffd88b99;box-shadow:0 0 20px #ffb05f66,inset 0 0 22px #ffb85a44}
+#desk #hot6:hover:not(:focus-visible){outline:0;box-shadow:none}
+#desk button[hidden]{display:none}
+body:has(#desk:not([hidden])){touch-action:none}
+</style>
+<div id="sky"><img alt="" id="still"><video muted loop playsinline id="vid"></video><canvas id="fx"></canvas><div class="scan"></div><div class="veil"></div></div>
+<canvas id="snow" width="180" height="100"></canvas><div id="desk" hidden></div><main>
+<button id="grip" aria-controls="bar" aria-expanded="true" aria-label="下拉隐藏" title="下拉或点击隐藏"></button>
+<div id="bar"><button id="slip" title="查看机身底面" aria-label="查看机身底面的便签"></button>
+<div class="deck">
+<div class="badge"><div class="identity"><!--MARK--><div>零号电台<small>RADIO ZERO</small></div></div>
+<div class="meter"><canvas id="trace" width="180" height="72"></canvas><small>AF　/　MON</small></div>
+</div>
+<div class="crt">
+<div id="dial" tabindex="0" role="slider" aria-label="拖动天线选择信号源" aria-valuemin="0" aria-valuemax="5" title="点击星体选台，横向拖动调频"><canvas></canvas></div>
+<div class="rx">
+<div class="topline"><span id="addr"></span><span id="sig"></span></div>
+<button id="log" title="查阅信号档案"><span id="name"></span><span class="arrow">↗</span></button>
+<button id="knob" title="拖动调频，点击搜索下一信号"><span id="freq"></span> MHz</button>
+<div class="strength"><i></i><span id="source"></span></div>
+</div>
+</div>
+<div class="keys"><button id="play"><i></i><span id="power">接入信号</span></button>
+<button id="scanKey" title="自动搜索未存信号 · S">搜台</button><button id="band">新台 B</button><button id="list">台表</button><button id="like">存台</button>
+<button id="mix">音乐</button><button id="timer"><span id="remaining">计时</span></button>
+<button id="settings">系统</button>
+</div>
+</div><span id="song"></span>
+</div>
+</main>
+<button id="lamp" hidden>接收</button><dialog id="modal"><div class="row between"><h2></h2><button id="close" data-i="close" title="关闭"></button></div><div id="body"></div></dialog><input hidden type="file" multiple accept="audio/*" id="file"><audio loop id="tape"></audio><div role="status" id="toast"></div>
+<dialog id="omegaScreen" aria-labelledby="omegaTitle">
+<canvas id="voidSky" width="1280" height="720"></canvas>
+<button id="omegaLeave">×　退出异常频段</button>
+<div id="omegaPanel"><button id="omegaTitle" aria-expanded="false" aria-controls="omegaLog"></button><div hidden id="omegaLog"></div><button id="omegaMute">静音</button><input aria-label="异常频段音量" id="omegaGain" type="range" min="0" max="100"><button id="omegaNext">换台</button></div>
+</dialog>
+<dialog id="boot" aria-label="空间站唤醒"><canvas></canvas><span class="serial">RZ–00　/　DEEP SPACE RELAY</span><div class="crest"><!--MARK--><h1>零号电台</h1><div class="eng">RADIO ZERO</div><div class="line"></div><div class="status"></div></div><button id="skipWake">跳过 ›</button></dialog>
+<script>

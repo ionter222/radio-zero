@@ -1,0 +1,23 @@
+.identity svg{border-radius:6px;box-shadow:0 1px #887960}
+#boot{position:fixed;inset:0;margin:auto;padding:0;background:#080d14;border:0;width:100%;height:100%;max-height:none;max-width:none;color:#ffcc87;overflow:hidden}
+#boot[open]{display:grid;place-items:center;animation:warm .46s ease-out}
+#boot::backdrop{background:#080d14}
+#boot::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0002 0 1px,transparent 1px 4px),radial-gradient(ellipse,#64382138,transparent 65%);pointer-events:none}
+#boot canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+#boot .crest{position:relative;text-align:center;text-shadow:0 0 16px #ff984838}
+#boot svg{margin-inline:auto;width:min(119px,26vh);height:auto;filter:drop-shadow(0 0 10px #ff9e432b)}
+#boot svg rect:first-child{fill:none}
+#boot h1{font:500 clamp(24px,4vw,33px) system-ui;letter-spacing:.32em;padding-left:.32em;margin:4px 0 9px;color:#ffe3b8}
+#boot .eng{font:12px monospace;letter-spacing:.42em;padding-left:.42em}
+#boot .status{font:12px monospace;color:#d4b48d;letter-spacing:.16em;margin-top:17px}
+#boot .line{height:2px;width:202px;background:#493325;margin:34px auto 0}
+#boot .line:after{content:'';display:block;height:100%;background:#ffc783;box-shadow:0 0 8px #ffac54;animation:tune 3.1s linear both;transform-origin:left}
+#boot button{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));color:#cfb491;font-size:13px;letter-spacing:2px;padding:0 8px}
+#boot .serial{font:11px monospace;color:#ae9479;position:absolute;left:22px;top:max(24px,env(safe-area-inset-top));letter-spacing:.14em}
+#boot.out{opacity:0;transition:opacity .38s}
+@keyframes warm{from{opacity:0;transform:scaleY(.02)}to{opacity:1;transform:none}}
+@keyframes tune{0%{transform:scaleX(.01)}24%{transform:scaleX(.3)}58%{transform:scaleX(.58)}73%{transform:scaleX(.65)}100%{transform:scaleX(1)}}
+#linkOut{width:100%;height:42px;padding:10px;font:13px monospace;background:#0e1012;color:#ffc886;border:1px solid #866041;user-select:text}
+#modal .route{color:#ffd298;background:#6e472b55;border:1px solid #b2815066}
+#modal .routeInfo{font-size:12px;line-height:1.65;color:#c3b49e}
+@media(prefers-reduced-motion:reduce){#boot[open],#boot .line:after{animation:none}}
