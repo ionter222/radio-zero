@@ -358,6 +358,12 @@ function settings(){
  $('full').insertAdjacentHTML('beforebegin','<label class="row between">换台花屏<select id="texture"><option value="-1">随机轮换</option>'+rfNames.map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('')+'</select></label>')
  $('texture').value=cfg.noise??-1
  $('texture').onchange=e=>{cfg.noise=+e.target.value;save()}
+ $('full').insertAdjacentHTML('afterend','<button class="action" id="aboutStation">关于零号电台 · 开源与许可</button>')
+ $('aboutStation').onclick=()=>{
+  openBox('about','关于零号电台',document.querySelector('#station-info .project-notes').outerHTML+'<button class="action" id="backToSettings">返回设置</button>')
+  $('backToSettings').onclick=settings
+  modal.scrollTop=0
+ }
  addSetup();$('full').onclick=fullscreen;body.querySelectorAll('[data-setting]').forEach(b=>b.onclick=()=>{let k=b.dataset.setting;cfg[k]=!cfg[k];save();if(k==='low'){video();effects()}apply();volume();settings()})
 }
 function apply(){document.querySelector('.scan').classList.toggle('none',!cfg.crt)}

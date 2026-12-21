@@ -1,5 +1,13 @@
-<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>零号电台 · RADIO ZERO</title>
-<meta name="theme-color" content="#11161d"><meta name="description" content="在一座废弃的太空信号站，收听遥远星球的风雨与音乐。">
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>零号电台 · Radio Zero｜免费开源的太空白噪音与音乐电台</title>
+<!--
+  零号电台 Radio Zero 是由 ionter222 维护的非营利个人项目，免费开放，无需注册或付费。
+  代码与本地部署指南 https://github.com/ionter222/radio-zero
+  程序采用 MIT 许可证。录音、字体、画面和标志的使用范围见仓库 NOTICE.md。
+  站内的太空信号、失联频道与异常频段均为虚构的互动场景。
+  即使不运行 JavaScript，也能阅读下方的项目介绍和录音出处。
+-->
+<meta name="author" content="ionter222">
+<meta name="theme-color" content="#11161d"><meta name="description" content="零号电台是免费、开源、非营利的太空主题白噪音网站。听雨、听轻音乐，调频探索虚构星球的动态风景。无需注册，支持本地部署。">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="零号电台">
 <link rel="icon" type="image/png" href="ICON32">
 <!--WEBAPP-->
@@ -112,7 +120,37 @@ main{width:100%}.deck{display:block;padding:9px 8px max(12px,env(safe-area-inset
 #desk #hot6:hover:not(:focus-visible){outline:0;box-shadow:none}
 #desk button[hidden]{display:none}
 body:has(#desk:not([hidden])){touch-action:none}
+/* The same project notes are readable without scripts and inside Settings. */
+#station-info{position:fixed;inset:0;overflow:auto;user-select:text;background:linear-gradient(150deg,#132537,#080e17);color:#e2e8ed;padding:clamp(24px,7vw,96px) 7vw;line-height:1.85}
+#station-info:not([hidden])~*{display:none!important}
+#station-info article{margin:auto;max-width:40rem}
+#station-info h1{color:#ffd6a0;font-size:clamp(23px,5vw,36px);margin:0 0 16px}
+#station-info a{color:#ffca87;text-underline-offset:4px}
+#station-info a:focus-visible{outline:2px solid currentColor}
+#station-info h2{font-size:19px;margin:26px 0 8px}
+#station-info p{margin:10px 0}
+#body .project-notes h2{font-size:17px;color:#ffcb87}
+#body .project-notes{user-select:text;line-height:1.8;overflow-wrap:anywhere}
 </style>
+<body>
+<section id="station-info" aria-labelledby="station-heading">
+  <article>
+    <h1 id="station-heading">零号电台 · Radio Zero</h1>
+    <div class="project-notes">
+      <p>零号电台是由 ionter222 维护的太空主题白噪音网站，这是一个非营利的开源项目，所有频道均可免费收听。在这里，你可以听雨声、白噪音和轻音乐，看遥远星球的动态风景，陪自己读书、自习或休息。</p>
+      <p>飞船迫降后，你走进一座无人值守的空间站。窗边的接收机仍在工作，台表只剩十个名字，其中两个已经失联。按「搜台」寻找新的信号，喜欢就按「存台」。如果只想听雨，关着收音机也能拨动天气摇杆。</p>
+      <h2>收听与隐私</h2>
+      <p>无需注册、付费或安装软件。台表和收听偏好保存在当前浏览器。自己导入的音乐只在本机播放，不会上传。</p>
+      <p>频道与太空故事均为虚构。部分可选频道含惊悚画面，进入前会提示。异常频段的口令是站内解谜道具，请勿填写真实密码或验证码。</p>
+      <h2>源码、音乐与使用许可</h2>
+      <p><a href="https://github.com/ionter222/radio-zero">GitHub 源码与本地部署指南</a> · <a href="https://github.com/ionter222/radio-zero/issues">反馈问题</a></p>
+      <p>程序代码采用 <a href="https://github.com/ionter222/radio-zero/blob/main/LICENSE">MIT 许可证</a>。画面、录音、字体与标志分别遵循<a href="https://github.com/ionter222/radio-zero/blob/main/NOTICE.md">素材使用说明</a>。可查阅<a href="https://github.com/ionter222/radio-zero/blob/main/docs/MUSIC.md">外部录音的演奏者、来源及许可</a>。</p>
+    </div>
+    <h2>如何开启电台</h2>
+    <p>互动电台需要 JavaScript 来绘制场景、切换频道和混合声音。如果你一直看到这段说明，请检查浏览器是否允许此页运行 JavaScript，然后刷新。</p>
+  </article>
+</section>
+<!-- 下方是观测舱、调频面板和画布。场景与音频由浏览器在本机合成。 -->
 <div id="sky"><img alt="" id="still"><video muted loop playsinline id="vid"></video><canvas id="fx"></canvas><div class="scan"></div><div class="veil"></div></div>
 <canvas id="snow" width="180" height="100"></canvas><div id="desk" hidden></div><main>
 <button id="grip" aria-controls="bar" aria-expanded="true" aria-label="下拉隐藏" title="下拉或点击隐藏"></button>
@@ -146,3 +184,9 @@ body:has(#desk:not([hidden])){touch-action:none}
 </dialog>
 <dialog id="boot" aria-label="空间站唤醒"><canvas></canvas><span class="serial">RZ–00　/　DEEP SPACE RELAY</span><div class="crest"><!--MARK--><h1>零号电台</h1><div class="eng">RADIO ZERO</div><div class="line"></div><div class="status"></div></div><button id="skipWake">跳过 ›</button></dialog>
 <script>
+document.getElementById('station-info').hidden=true;
+// Only the interactive handwritten note needs Long Cang.
+const noteStyles = document.createElement('link');
+noteStyles.rel='stylesheet';
+noteStyles.href='note.css';
+document.head.appendChild(noteStyles);
