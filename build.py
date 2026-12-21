@@ -27,7 +27,13 @@ def build():
     html = html.replace('ICON32', 'icon-32.png').replace('<!--WEBAPP-->',
         '<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">'
         '<link rel="icon" type="image/svg+xml" href="mark.svg">')
-    html = html.replace('</style>', read('launch.css') + read('dark.css') + read('note.css') + '</style>')
+    # Keep the introduction near the start of the HTML and the optional font off the critical path.
+    (OUT / 'note.css').write_bytes((SRC / 'note.css').read_bytes())
+    head, styles = html.split('<style>', 1)
+    css, body = styles.split('</style>', 1)
+    css = '\n'.join((css, read('launch.css'), read('dark.css')))
+    (OUT / 'station.css').write_bytes(css.encode('utf-8'))
+    html = head + '<link rel="stylesheet" href="station.css">\n</head>' + body
     atmosphere = [asset(f'bank{i}.png') for i in range(5)]
     atmosphere.extend(asset(f'{i}{s}.webp') for i in range(17, 20) for s in 'smf')
     layers = [[asset(f'{i}{s}.webp') for s in 'bf'] for i in range(6, 13)]
