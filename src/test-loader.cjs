@@ -51,7 +51,7 @@ const drain=()=>new Promise(resolve=>setImmediate(resolve))
  assert.deepEqual(gates,[0,2,9,19]);assert.equal(run('omegaNumber(19)'),'20')
  assert(!requests.some(x=>/^2[345]\.webp/.test(x)))
  for(let row of omega){
-  run("globalThis.session=loadRenderer('omega',['"+row.poster+"'],draw=>globalThis.paint=draw,()=>{})")
+  run("globalThis.session=loadRenderer('"+row.renderer+"',['"+row.poster+"'],draw=>globalThis.paint=draw,()=>{})")
   await drain();assert.equal(typeof run('paint'),'function');assert.equal(images.size,1)
   run('session.dispose()');assert.equal(images.size,0)
  }

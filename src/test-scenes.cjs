@@ -27,10 +27,10 @@ const url=process.argv[2]||'http://127.0.0.1:8765/'
  await p.evaluate(()=>{for(let i=0;i<40;i++)switchTo([6,12,17,19,13,25,0][i%7]);switchTo(4)})
  await p.waitForTimeout(400)
  assert(await p.evaluate(()=>activeScene.id===4&&!activeScene.draw))
- for(const n of [1,2,3]){
+ for(const {id:n,poster} of require("./catalog.json").omega){
   await p.evaluate(n=>location.hash='ch=omega-'+n,n)
   await p.waitForSelector('#gateCode',{timeout:3000})
-  assert(!files.includes((n+22)+'.webp'))
+  assert(!files.includes(poster))
   await p.fill('#gateCode','132')
   await p.click('#gateForm button')
   await p.waitForFunction(()=>darkSession?.timer,undefined,{timeout:4500})
