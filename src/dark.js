@@ -29,6 +29,25 @@ function omegaGate(i){
 }
 const omegaScreen=$('omegaScreen')
 let darkSession=null
+// Filtered air, submerged noise and line hiss. One shared gain control.
+function archiveNoise(ac,out,id){
+ const profiles=[
+  [115,4,0.28,3],[820,2,.15,6],[330,1,.66,5],[1550,.6,.28,3],
+  [148,2,.48,13],[235,3,.47,6],[710,.8,.46,2],[970,5,.19,3],
+  [470,4,.23,10],[810,1,.31,3],[3400,.8,.085,7],[748,.67,.51,4],
+  [1150,.85,.37,9],[1660,4,.16,7],[2200,.8,.18,9],[170,1,.77,2],[219,4,.19,2]
+ ]
+ const [freq,q,amp,rate]=profiles[id-4]
+ const src=ac.createBufferSource(),filter=ac.createBiquadFilter(),level=ac.createGain()
+ const buf=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),data=buf.getChannelData(0)
+ for(let j=0;j<data.length;j++)data[j]=Math.random()*2-1
+ src.buffer=buf;src.loop=true;filter.type='bandpass'
+ filter.frequency.value=freq;filter.Q.value=q;level.gain.value=amp
+ const mod=ac.createOscillator(),depth=ac.createGain()
+ mod.frequency.value=rate/60;depth.gain.value=amp*.78
+ mod.connect(depth);depth.connect(level.gain)
+ src.connect(filter);filter.connect(level);level.connect(out);mod.start();src.start()
+}
 function receiveOmega(i){
  if(darkSession)return
  abortSearch();stopScan()
@@ -69,11 +88,12 @@ function receiveOmega(i){
  try{
   const ac=s.audio=new AudioContext(),out=s.out=ac.createGain()
   out.gain.value=0;out.connect(ac.destination);ac.resume()
-  const base=entry.hz
-  ;[1,1.017,2.01,3.09+(entry.variant||0)*.26,6.03+(entry.variant||0)].forEach((ratio,j)=>{
+  const base=entry.hz,voice=entry.renderer==='archive'?i%3:entry.variant||0
+  if(entry.renderer==='archive')archiveNoise(ac,out,entry.id)
+  ;[1,1.017,2.01,3.09+voice*.26,6.03+voice].forEach((ratio,j)=>{
    const o=ac.createOscillator(),level=ac.createGain(),lfo=ac.createOscillator(),mod=ac.createGain()
    o.frequency.value=base*ratio;level.gain.value=[.44,.24,.17,.075,.028][j]
-   mod.gain.value=level.gain.value*.75;lfo.frequency.value=(j+1+(entry.variant||0))/60
+   mod.gain.value=level.gain.value*.75;lfo.frequency.value=(j+1+voice)/60
    lfo.connect(mod);mod.connect(level.gain);lfo.start();o.connect(level);level.connect(out);o.start()
   })
   setLevel(s.vol)

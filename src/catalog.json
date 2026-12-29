@@ -736,6 +736,159 @@
       "renderer": "omega",
       "variant": 2,
       "hz": 46.25
+    },
+    {
+      "id": 4,
+      "title": "等候室",
+      "log": "请将椅子留在圆孔前，椅脚对准地毯上的四个凹痕。\n本层最后一名职员离开时，孔在另一面墙上。",
+      "poster": "omega-4.webp",
+      "renderer": "archive",
+      "variant": 4,
+      "hz": 59
+    },
+    {
+      "id": 5,
+      "title": "近地观测",
+      "log": "望远镜已收回舱内，遮光盖完好。\n请值班员远离舷窗。对方正在对焦。",
+      "poster": "omega-5.webp",
+      "renderer": "archive",
+      "variant": 5,
+      "hz": 41
+    },
+    {
+      "id": 6,
+      "title": "浅水区",
+      "log": "滑道入口在三楼，出口设在一楼浅水区。\n检修球从出口逆流而上，至今已经过了八层。",
+      "poster": "omega-6.webp",
+      "renderer": "archive",
+      "variant": 6,
+      "hz": 68
+    },
+    {
+      "id": 7,
+      "title": "临时供电",
+      "log": "草坡上的房子接入了本站的应急电源。\n拔掉插头后，月亮熄灭了七秒。",
+      "poster": "omega-7.webp",
+      "renderer": "archive",
+      "variant": 7,
+      "hz": 50
+    },
+    {
+      "id": 8,
+      "title": "春播批次",
+      "log": "温室内共有四十七株植物，一枚越冬茧。\n茧内心率与上一班园丁的腕表同步。",
+      "poster": "omega-8.webp",
+      "renderer": "archive",
+      "variant": 8,
+      "hz": 48
+    },
+    {
+      "id": 9,
+      "title": "下铺靠窗",
+      "log": "列车停在海沟底部，车门外压强为六百个大气压。\n乘务员刚从窗外换走了空茶杯。",
+      "poster": "omega-9.webp",
+      "renderer": "archive",
+      "variant": 9,
+      "hz": 37
+    },
+    {
+      "id": 10,
+      "title": "收音试验场",
+      "log": "所有扩音器已反接，用于采集风声。\n西面那只先听到了明天的撤离广播。",
+      "poster": "omega-10.webp",
+      "renderer": "archive",
+      "variant": 10,
+      "hz": 64
+    },
+    {
+      "id": 11,
+      "title": "请穿好袜子",
+      "log": "闭馆清点时，隧道里滚出了一个红球。\n编号与十六年前封存的第一只球相同。",
+      "poster": "omega-11.webp",
+      "renderer": "archive",
+      "variant": 11,
+      "hz": 74
+    },
+    {
+      "id": 12,
+      "title": "声控灯",
+      "log": "楼道灯由脚步声触发，每盏持续亮六秒。\n最深处的灯开始逐层向上亮。请勿开门。",
+      "poster": "omega-12.webp",
+      "renderer": "archive",
+      "variant": 12,
+      "hz": 51
+    },
+    {
+      "id": 13,
+      "title": "顶层餐厅",
+      "log": "商场仅有两层。上行扶梯全程四分半钟。\n楼上的餐厅仍在接收来自云层以上的订位。",
+      "poster": "omega-13.webp",
+      "renderer": "archive",
+      "variant": 13,
+      "hz": 43
+    },
+    {
+      "id": 14,
+      "title": "合影倒计时",
+      "log": "校机房最后一次开机，三十二台终端同时调用摄像头。\n设备清单上只有一台扫描仪。",
+      "poster": "omega-14.webp",
+      "renderer": "archive",
+      "variant": 14,
+      "hz": 60
+    },
+    {
+      "id": 15,
+      "title": "市内通话",
+      "log": "暴雪封路，请在红色电话亭内等候。\n拨本机号码，楼上第三排窗户会依次亮起。",
+      "poster": "omega-15.webp",
+      "renderer": "archive",
+      "variant": 15,
+      "hz": 39
+    },
+    {
+      "id": 16,
+      "title": "晾晒场",
+      "log": "返航服已抽真空，按舱位顺序悬挂晾晒。\n风停以后，手套里仍有敲击声。",
+      "poster": "omega-16.webp",
+      "renderer": "archive",
+      "variant": 16,
+      "hz": 54
+    },
+    {
+      "id": 17,
+      "title": "影像科会诊",
+      "log": "送检物为日食首日取回的遮光片。\n断层扫描发现了日冕。每天向外长两毫米。",
+      "poster": "omega-17.webp",
+      "renderer": "archive",
+      "variant": 17,
+      "hz": 45
+    },
+    {
+      "id": 18,
+      "title": "保鲜室",
+      "log": "冰箱后的根系已经穿过四道气密门。\n开花那天，舱内第一次检测到地球的花粉。",
+      "poster": "omega-18.webp",
+      "renderer": "archive",
+      "variant": 18,
+      "hz": 56
+    },
+    {
+      "id": 19,
+      "title": "光井底部",
+      "log": "井深尚未测定。白色标线是从水面向上射出的测距光。\n四十年前发出的第一束刚刚返回。",
+      "poster": "omega-19.webp",
+      "renderer": "archive",
+      "variant": 19,
+      "hz": 36
+    },
+    {
+      "id": 20,
+      "title": "一户常亮",
+      "log": "雪原来电要求关闭中间那扇窗。\n已拉上窗帘。里面那栋楼还亮着。",
+      "poster": "omega-20.webp",
+      "renderer": "archive",
+      "variant": 20,
+      "hz": 49
     }
   ]
 }
