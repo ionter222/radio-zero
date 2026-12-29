@@ -35,7 +35,9 @@ function archiveNoise(ac,out,id){
   [115,4,0.28,3],[820,2,.15,6],[330,1,.66,5],[1550,.6,.28,3],
   [148,2,.48,13],[235,3,.47,6],[710,.8,.46,2],[970,5,.19,3],
   [470,4,.23,10],[810,1,.31,3],[3400,.8,.085,7],[748,.67,.51,4],
-  [1150,.85,.37,9],[1660,4,.16,7],[2200,.8,.18,9],[170,1,.77,2],[219,4,.19,2]
+  [1150,.85,.37,9],[1660,4,.16,7],[2200,.8,.18,9],[170,1,.77,2],[219,4,.19,2],
+  [142,2,.51,12],[1680,.8,.24,2],[198,6,.39,3],[1060,1,.27,7],[165,2,.66,3],
+  [464,3,.43,5],[2490,4,.13,6],[872,.8,.42,4],[274,1,.48,2],[122,1,.43,8]
  ]
  const [freq,q,amp,rate]=profiles[id-4]
  const src=ac.createBufferSource(),filter=ac.createBiquadFilter(),level=ac.createGain()
@@ -65,7 +67,7 @@ function receiveOmega(i){
  c.onclick=()=>$('omegaPanel').hidden=!$('omegaPanel').hidden
  stationTitle(anomalies[i]);omegaScreen.showModal();weatherSound(.025);syncPower()
  $('omegaLeave').focus()
- s.resources=loadRenderer(entry.renderer,[entry.poster,...(entry.layers||[])],draw=>{
+ s.resources=loadRenderer(entry.renderer,[entry.poster,...(entry.layers||[])].filter(Boolean),draw=>{
   if(darkSession!==s)return
   const start=performance.now()
   function frame(){
@@ -88,8 +90,8 @@ function receiveOmega(i){
  try{
   const ac=s.audio=new AudioContext(),out=s.out=ac.createGain()
   out.gain.value=0;out.connect(ac.destination);ac.resume()
-  const base=entry.hz,voice=entry.renderer==='archive'?i%3:entry.variant||0
-  if(entry.renderer==='archive')archiveNoise(ac,out,entry.id)
+  const base=entry.hz,voice=entry.renderer!=='omega'?i%3:entry.variant||0
+  if(entry.renderer!=='omega')archiveNoise(ac,out,entry.id)
   ;[1,1.017,2.01,3.09+voice*.26,6.03+voice].forEach((ratio,j)=>{
    const o=ac.createOscillator(),level=ac.createGain(),lfo=ac.createOscillator(),mod=ac.createGain()
    o.frequency.value=base*ratio;level.gain.value=[.44,.24,.17,.075,.028][j]
