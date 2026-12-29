@@ -1,6 +1,4 @@
-// Switchback relay, 64 seconds per orbit. A close traverse reveals the horizon.
-const veilSheet=new Image()
-veilSheet.src=vapor
+const veilSheet=plates[2]
 function overlook(out,w,h,back,facade,seconds){
  const u=seconds/64%1,A=2*Math.PI*u,drift=Math.sin(A),rise=Math.cos(A)
  const g=ctx2,S=Math.max(w/960,h/540),vw=w/S

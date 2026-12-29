@@ -1,5 +1,6 @@
 // The planet is a ray/sphere lookup table. The fixed camera faces a synchronous primary; zonal winds move east across the disk.
-let orrery,skyPlates
+let orrery
+const skyPlates=plates
 function movingGiant(g,a){
  const {sin,cos,sqrt,PI}=Math
  if(!orrery){
@@ -101,7 +102,7 @@ function worldSky(g,a,state,orbit){
  g.globalAlpha=1
 }
 // All coordinates use the original desk's 900 x 506 reference plane.
-let wxBuffer;const cabinState={weather:"clear",lamp:true,frost:false,playing:false,wipes:[],aim:null}
+let wxBuffer;
 // Recover foreground hardware at the native resolution of the painted backplate.
 // Cable gaps remain part of the sky even inside the loops.
 let wiring
@@ -135,7 +136,7 @@ function cabin(g,w,h,t,state=cabinState){
  function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
  function dot(x,y,r,c){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=c;g.fill()}
  g.save();g.translate(ox,oy);g.scale(S,S)
- if(!skyPlates)skyPlates=cabinURLs.map(src=>{const img=new Image;img.src=src;return img})
+
  if(!skyPlates.every(i=>i.width&&i.complete!==false)){g.restore();return}
  g.drawImage(skyPlates[0],0,0,900,506.25)
  g.save();g.beginPath()
@@ -165,7 +166,7 @@ function cabin(g,w,h,t,state=cabinState){
  if(state.lamp){
   glow(116,101,64,'#ffa54850')
   glow(115,100,16,'#ffc6754d')
-  
+
  }
  g.save();g.translate(694,260);g.transform(1,.035,-.11,-.63,0,0);g.globalAlpha=.028
  glow(0,0,88,'#f99739');rect(-53,-45,106,90,'#312533');rect(-39,-33,76,63,'#ff9739')

@@ -1,7 +1,7 @@
-let plainMist
+const plainMist=plates[0]
 function openPlains(g,w,h,id,t,z){
  if(!z||!z.width||z.complete===false)return
- if(!plainMist){plainMist=new Image;plainMist.src=mistURL}
+
  let scale=Math.max(w/1280,h/720),p=t/72%1,A=p*2*Math.PI,S=Math.sin,C=Math.cos
  g.save();g.translate((w-1280*scale)*channels[id][9]/100,(h-720*scale)/2);g.scale(scale,scale)
  let seed=703,r=()=>((seed=seed*16807%2147483647)/2147483647)
