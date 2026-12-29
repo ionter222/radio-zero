@@ -1,14 +1,5 @@
-// All movement uses a 48 s clock. Wrap moving objects beyond the viewport.
-const sheets=layers.map(pair=>pair.map(src=>{let z=new Image;z.src=src;return z}))
-const bed=document.createElement('canvas');bed.width=960;bed.height=540
-const ctx2=bed.getContext('2d',{alpha:false})
-function field(seed){
- function r(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
- return Array.from({length:560},()=>[r(),r(),r(),r()])
-}
-const grains=field(588)
 function landscape(out,w,h,n,t){
- const [bg,fg]=sheets[n-6];if(!bg.naturalWidth||!fg.naturalWidth)return
+ const [bg,fg]=plates;if(!bg.naturalWidth||!fg.naturalWidth)return
  if(n===12)return overlook(out,w,h,bg,fg,t)
  const g=ctx2,cycle=t/48%1,phase=2*Math.PI*cycle,{sin,cos,floor}=Math
  const wave=(speed,shift=0)=>sin(phase*speed+shift)

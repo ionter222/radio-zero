@@ -1,0 +1,741 @@
+{
+  "stations": [
+    {
+      "id": 0,
+      "slug": "home",
+      "info": [
+        0,
+        "零号空间站",
+        "本地信号",
+        "深空环境",
+        "Orbiting Home",
+        "通风系统",
+        "接收机底噪",
+        "你把飞船停在二号气闸。舱内还留着一点空气，头盔里能听见天线转动的声音。接收机的电源键下压着一张纸，背面是十年前的值班表。",
+        50,
+        57,
+        2.7
+      ],
+      "seconds": 1224,
+      "poster": "0.webp",
+      "video": null,
+      "renderer": "cabin",
+      "layers": [
+        "starlight.webp",
+        "saturn.webp",
+        "moonlet.webp",
+        "vapour.webp"
+      ]
+    },
+    {
+      "id": 1,
+      "slug": "pump",
+      "info": [
+        7,
+        "七号泵站",
+        "地球",
+        "雨夜工业区",
+        "After the Last Train",
+        "雨幕",
+        "远方铁轨",
+        "信号延迟二十年。泵站的窗户彻夜亮着，每隔一段时间，有一班列车经过河面。",
+        31,
+        50,
+        2
+      ],
+      "seconds": 12,
+      "poster": "1.webp",
+      "video": "1.webm",
+      "renderer": null,
+      "layers": []
+    },
+    {
+      "id": 2,
+      "slug": "mist",
+      "info": [
+        18.6,
+        "雾海",
+        "格里泽港",
+        "晨雾高架",
+        "Fogbound",
+        "高空风声",
+        "机组低鸣",
+        "当地清晨五点。雾气淹过了下层住宅区，最早的通勤列车已经开往塔群。",
+        43,
+        54,
+        2.4
+      ],
+      "seconds": 32,
+      "poster": "2.webp",
+      "video": "2.webm",
+      "renderer": null,
+      "layers": []
+    },
+    {
+      "id": 3,
+      "slug": "descent",
+      "info": [
+        27.1,
+        "下行",
+        "深井城",
+        "第十一层",
+        "Below the Surface",
+        "风井回声",
+        "升降机",
+        "升降机铭牌上的最后一层是十一层。轿厢停稳后，你还听得见脚下的列车。",
+        38,
+        49,
+        2.8
+      ],
+      "seconds": 56,
+      "poster": "3.webp",
+      "video": "3.webm",
+      "renderer": null,
+      "layers": []
+    },
+    {
+      "id": 4,
+      "slug": "ocean",
+      "info": [
+        32.16,
+        "海洋行星",
+        "ELP-032",
+        "第四观测站",
+        "Tidal Letters",
+        "海浪",
+        "海岸风声",
+        "这颗星球几乎全部被海洋覆盖。观测站已经有三百一十七年无人维护，灯塔至今仍在定时闪烁。",
+        48,
+        73,
+        2.25
+      ],
+      "seconds": 48,
+      "poster": "4.webp",
+      "video": null,
+      "renderer": null,
+      "layers": []
+    },
+    {
+      "id": 5,
+      "slug": "solar",
+      "info": [
+        88.8,
+        "恒星遗迹",
+        "赫利俄斯",
+        "戴森球外缘",
+        "The Unfinished Sun",
+        "遥测噪声",
+        "谐振低音",
+        "人类离开以后，自动工程船仍然每天校正轨道。最近一次回报里，又有一块采能板完成了安装。",
+        33,
+        50,
+        3.3
+      ],
+      "seconds": 23.866666666666667,
+      "poster": "5.webp",
+      "video": "5.webm",
+      "renderer": null,
+      "layers": []
+    },
+    {
+      "id": 6,
+      "slug": "aurora",
+      "info": [
+        101.2,
+        "极光哨所",
+        "白夜星",
+        "北纬八十度",
+        "Polar Dispatch",
+        "雪原风声",
+        "短波底噪",
+        "天线结冰以后，值班员每天都得爬上去敲一遍。交班簿最后一行写着，明早别叫醒我，等太阳出来再说。",
+        46,
+        56,
+        3.2
+      ],
+      "seconds": 48,
+      "poster": "6.webp",
+      "video": null,
+      "renderer": "landscape",
+      "layers": [
+        "6b.webp",
+        "6f.webp"
+      ]
+    },
+    {
+      "id": 7,
+      "slug": "night-train",
+      "info": [
+        113.7,
+        "峡谷夜车",
+        "赤峡",
+        "西线高架",
+        "Last Crossing",
+        "峡谷长风",
+        "车轮声",
+        "列车过桥时，车厢里的灯总会暗一下。旧时刻表说，过了这道桥就能看见海。",
+        41,
+        41,
+        2.2
+      ],
+      "seconds": 48,
+      "poster": "7.webp",
+      "video": null,
+      "renderer": "landscape",
+      "layers": [
+        "7b.webp",
+        "7f.webp"
+      ]
+    },
+    {
+      "id": 8,
+      "slug": "garden",
+      "info": [
+        124.4,
+        "雨林水道",
+        "青穹",
+        "旧温室",
+        "Rain Almanac",
+        "落雨",
+        "泄水口",
+        "温室停用的第九年，根系顶开了检修门。现在从门口进去，要沿着水声才能找到路。",
+        49,
+        53,
+        2.65
+      ],
+      "seconds": 48,
+      "poster": "8.webp",
+      "video": null,
+      "renderer": "landscape",
+      "layers": [
+        "8b.webp",
+        "8f.webp"
+      ]
+    },
+    {
+      "id": 9,
+      "slug": "fungi",
+      "info": [
+        139.9,
+        "地下菌海",
+        "蓝井",
+        "地下渡口",
+        "Undercurrent",
+        "洞风",
+        "滴水",
+        "摆渡人靠菌伞的明暗辨认水位。今晚亮到了第三排，木屋门口的台阶只剩一级。",
+        39,
+        53,
+        3.65
+      ],
+      "seconds": 48,
+      "poster": "9.webp",
+      "video": null,
+      "renderer": "landscape",
+      "layers": [
+        "9b.webp",
+        "9f.webp"
+      ]
+    },
+    {
+      "id": 10,
+      "slug": "lift",
+      "info": [
+        152.3,
+        "轨道升降港",
+        "暮环",
+        "赤道缆索",
+        "Counterweight",
+        "热风",
+        "牵引机",
+        "上行舱运走了最后一批住户。下行舱里只有一筐从轨道农场寄回来的橘子。",
+        36,
+        55,
+        2.95
+      ],
+      "seconds": 48,
+      "poster": "10.webp",
+      "video": null,
+      "renderer": "landscape",
+      "layers": [
+        "10b.webp",
+        "10f.webp"
+      ]
+    },
+    {
+      "id": 11,
+      "slug": "park",
+      "info": [
+        188.8,
+        "沉没乐园",
+        "潮汐湾",
+        "旧游园地",
+        "After Closing",
+        "水岸晚风",
+        "小浪",
+        "潮水漫过了售票窗。摩天轮已经停了许多年，每晚闭园前，海面上仍会依次亮起七盏灯。",
+        45,
+        36,
+        2.8
+      ],
+      "seconds": 48,
+      "poster": "11.webp",
+      "video": null,
+      "renderer": "landscape",
+      "layers": [
+        "11b.webp",
+        "11f.webp"
+      ]
+    },
+    {
+      "id": 12,
+      "slug": "wall",
+      "info": [
+        196.13,
+        "高墙之外",
+        "白垩星",
+        "613 层检修道",
+        "Across the Inversion",
+        "高空风",
+        "拉索低鸣",
+        "爬到六百一十三层，雨声突然停了。墙外的风把两条红布吹得笔直。我们试着亮了一下检修灯。隔着一整片云海，远塔也亮了一下。",
+        47,
+        60,
+        3.45
+      ],
+      "seconds": 64,
+      "poster": "12.webp",
+      "video": null,
+      "renderer": "landscape",
+      "layers": [
+        "12b.webp",
+        "12f.webp",
+        "veil.webp"
+      ]
+    },
+    {
+      "id": 13,
+      "slug": "whales",
+      "info": [
+        203.4,
+        "暮鲸回游",
+        "绯海",
+        "浮花崖",
+        "Soundings",
+        "云上风",
+        "鲸鸣",
+        "天快黑了，第一头鲸从花崖旁游过。我们把麦克风伸到崖外，耳机里传来两声更小的回应。",
+        41,
+        74,
+        4.1
+      ],
+      "seconds": 72,
+      "poster": "13.webp",
+      "video": null,
+      "renderer": "drift",
+      "layers": [
+        "veil.webp"
+      ]
+    },
+    {
+      "id": 14,
+      "slug": "frost",
+      "info": [
+        218.6,
+        "封冻风口",
+        "砾川",
+        "北坡进气井",
+        "Still Blades",
+        "山谷风",
+        "风道共鸣",
+        "值班表上写着每周三清一次雪。风机停转后的第九十七个冬天，雪终于漫过了门槛。",
+        38,
+        49,
+        4.65
+      ],
+      "seconds": 72,
+      "poster": "14.webp",
+      "video": null,
+      "renderer": "drift",
+      "layers": [
+        "veil.webp"
+      ]
+    },
+    {
+      "id": 15,
+      "slug": "dome",
+      "info": [
+        247.2,
+        "潮下穹顶",
+        "溟星",
+        "旧城大浴场",
+        "Glass Bells",
+        "深水",
+        "气泡",
+        "海水从穹顶灌进来那天，人们把钟拆走了。现在每天正午，透明的钟又从池底一口一口升起。",
+        48,
+        39,
+        3.85
+      ],
+      "seconds": 72,
+      "poster": "15.webp",
+      "video": null,
+      "renderer": "drift",
+      "layers": [
+        "veil.webp"
+      ]
+    },
+    {
+      "id": 16,
+      "slug": "lunar",
+      "info": [
+        279.9,
+        "月背监听",
+        "弦月",
+        "悬挂天文台",
+        "Quiet Arc",
+        "稀薄气流",
+        "接收机",
+        "旧天文台的天线始终朝着脚下。把接收器调慢八倍，终于听清了云层里的雷声。",
+        36,
+        76,
+        5.15
+      ],
+      "seconds": 72,
+      "poster": "16.webp",
+      "video": null,
+      "renderer": "drift",
+      "layers": [
+        "veil.webp"
+      ]
+    },
+    {
+      "id": 17,
+      "slug": "meridian",
+      "info": [
+        301.7,
+        "失落子午环",
+        "望星台",
+        "南天仪室",
+        "Meridian",
+        "云层风",
+        "铜环共振",
+        "刻度上的铜字已经磨平。月亮升到缺口时，隔着云层还能听到对面校时的低音。",
+        43,
+        37,
+        3.8
+      ],
+      "seconds": 120,
+      "poster": "17.webp",
+      "video": null,
+      "renderer": "weather",
+      "layers": [
+        "bank0.png",
+        "bank1.png",
+        "bank2.png",
+        "bank3.png",
+        "bank4.png",
+        "17s.webp",
+        "17m.webp",
+        "17f.webp"
+      ]
+    },
+    {
+      "id": 18,
+      "slug": "rain-city",
+      "info": [
+        326.4,
+        "倒悬雨城",
+        "晴渊",
+        "第七蓄水区",
+        "Overflow",
+        "瀑布",
+        "峡谷风",
+        "旱季的最后一晚，城底的三道闸门打开了。山谷里的人把空桶放在院子里，等着明早的雨。",
+        40,
+        41,
+        3.15
+      ],
+      "seconds": 120,
+      "poster": "18.webp",
+      "video": null,
+      "renderer": "weather",
+      "layers": [
+        "bank0.png",
+        "bank1.png",
+        "bank2.png",
+        "bank3.png",
+        "bank4.png",
+        "18s.webp",
+        "18m.webp",
+        "18f.webp"
+      ]
+    },
+    {
+      "id": 19,
+      "slug": "lighthouse",
+      "info": [
+        355.8,
+        "雾潮灯塔",
+        "青屿",
+        "外海航标",
+        "Green Water",
+        "海风",
+        "涌浪",
+        "航道早已改线。守塔人仍把灯留了一盏，给每年从北方飞回来的鸟。",
+        45,
+        60,
+        4.5
+      ],
+      "seconds": 120,
+      "poster": "19.webp",
+      "video": null,
+      "renderer": "weather",
+      "layers": [
+        "bank0.png",
+        "bank1.png",
+        "bank2.png",
+        "bank3.png",
+        "bank4.png",
+        "19s.webp",
+        "19m.webp",
+        "19f.webp"
+      ]
+    },
+    {
+      "id": 20,
+      "slug": "eclipse",
+      "info": [
+        361.08,
+        "食甚",
+        "环尘带",
+        "内环观测阵列",
+        "Corona",
+        "太阳风",
+        "天线低鸣",
+        "日冕观测专线。仅在主星被遮住时开机。",
+        39,
+        54,
+        5.2
+      ],
+      "seconds": 60,
+      "poster": "20.webp",
+      "video": null,
+      "renderer": "transient",
+      "layers": []
+    },
+    {
+      "id": 21,
+      "slug": "meteor",
+      "info": [
+        377.13,
+        "群星落雪",
+        "北穹",
+        "雪线天文台",
+        "Perseids",
+        "山风",
+        "雪声",
+        "流星监测台共用画面。三座穹顶同时朝北时，能看到整场流星雨。",
+        47,
+        58,
+        3.4
+      ],
+      "seconds": 60,
+      "poster": "21.webp",
+      "video": null,
+      "renderer": "transient",
+      "layers": []
+    },
+    {
+      "id": 22,
+      "slug": "unknown",
+      "info": [
+        398.47,
+        "未标明的夜面",
+        "来源不明",
+        "轨道相机",
+        "Distant Lights",
+        "舱内风声",
+        "遥测",
+        "遥测时间比本站早二十年。坐标栏是空的。",
+        42,
+        64,
+        4.7
+      ],
+      "seconds": 60,
+      "poster": "22.webp",
+      "video": null,
+      "renderer": "transient",
+      "layers": []
+    },
+    {
+      "id": 23,
+      "slug": "earth",
+      "info": [
+        410.09,
+        "地球夜面",
+        "信号中断",
+        "太阳系",
+        "仅接收底噪",
+        "接收底噪",
+        "短波干扰",
+        "从渤海往东北，沿着灯火能找到沈阳。",
+        40,
+        50,
+        4
+      ],
+      "seconds": 0,
+      "poster": null,
+      "video": null,
+      "renderer": null,
+      "layers": []
+    },
+    {
+      "id": 24,
+      "slug": "moonport",
+      "info": [
+        410.09999999999997,
+        "月港全景",
+        "信号中断",
+        "太阳系",
+        "仅接收底噪",
+        "接收底噪",
+        "短波干扰",
+        "七号泊位。腊月二十七，年前最后一班回地球的船。",
+        40,
+        50,
+        4
+      ],
+      "seconds": 0,
+      "poster": null,
+      "video": null,
+      "renderer": null,
+      "layers": []
+    },
+    {
+      "id": 25,
+      "slug": "wheat",
+      "info": [
+        356.4,
+        "大穗原",
+        "穗星",
+        "北部粮区",
+        "Late Harvest",
+        "麦浪",
+        "高空风",
+        "收割机从塔下出发，往东开了十二天，还在同一块田里。",
+        48,
+        65,
+        3.6
+      ],
+      "seconds": 72,
+      "poster": "26.webp",
+      "video": null,
+      "renderer": "plains",
+      "layers": [
+        "plainFog.webp"
+      ]
+    },
+    {
+      "id": 26,
+      "slug": "trench",
+      "info": [
+        357.2,
+        "负三百米的春天",
+        "白原",
+        "越冬沟七区",
+        "First Thaw",
+        "风雪",
+        "供暖机组",
+        "核冬天的第十九年，七区学校申请在沟底增设一门课。孩子们想知道，雪融化以后是什么样子。",
+        43,
+        33,
+        4.9
+      ],
+      "seconds": 72,
+      "poster": "27.webp",
+      "video": null,
+      "renderer": "plains",
+      "layers": [
+        "plainFog.webp"
+      ]
+    },
+    {
+      "id": 27,
+      "slug": "tide",
+      "info": [
+        358.1,
+        "满潮线",
+        "沉湾",
+        "旧船闸",
+        "High Water",
+        "远浪",
+        "闸室回声",
+        "旧海图上，拱顶下方标着三座城镇。今天是这一带水位最低的一天。",
+        45,
+        34,
+        4.2
+      ],
+      "seconds": 72,
+      "poster": "28.webp",
+      "video": null,
+      "renderer": "plains",
+      "layers": [
+        "plainFog.webp"
+      ]
+    },
+    {
+      "id": 28,
+      "slug": "salt",
+      "info": [
+        359.6,
+        "盐湖校时台",
+        "余晖",
+        "西岸",
+        "Sun Marks",
+        "晚风",
+        "授时长音",
+        "每年有两天，太阳会从最后两根标柱之间落下。沿岸各站在这时把钟拨回六点。",
+        50,
+        46,
+        4.5
+      ],
+      "seconds": 72,
+      "poster": "29.webp",
+      "video": null,
+      "renderer": "plains",
+      "layers": [
+        "plainFog.webp"
+      ]
+    }
+  ],
+  "omega": [
+    {
+      "id": 1,
+      "title": "日全食之后",
+      "log": "当地日全食预计持续 4 分 12 秒。\n第 91 天，日食仍停在接收机正上方。",
+      "poster": "23.webp",
+      "renderer": "omega",
+      "variant": 0,
+      "hz": 55
+    },
+    {
+      "id": 2,
+      "title": "水位线以上",
+      "log": "过去六小时，水位上涨了十七米。\n出口也上升了十七米。",
+      "poster": "24.webp",
+      "renderer": "omega",
+      "variant": 1,
+      "hz": 73.42
+    },
+    {
+      "id": 3,
+      "title": "低云人口普查",
+      "log": "殖民地撤离完毕，地表人口归零。\n三天后，气象站申请把低云计入人口。",
+      "poster": "25.webp",
+      "renderer": "omega",
+      "variant": 2,
+      "hz": 46.25
+    }
+  ]
+}

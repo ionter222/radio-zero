@@ -5,43 +5,10 @@ full:'M3 9V4h6M15 4h6v5M3 15v5h6m6 0h6v-5',prev:'M5 5h1v14H5zM19 5v14L8 12z',nex
 heart:'M12 21 3 12C-2 5 7-1 12 6c5-7 14-1 9 6Z',mix:'M5 3v9m0 4v5M12 3v4m0 4v10M19 3v11m0 4v3M2 12h6v4H2zM9 7h6v4H9zM16 14h6v4h-6z',list:'M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13',close:'M5 5l14 14M19 5 5 19',check:'M4 12l5 5L20 6'};
 function icon(k,f=false){return '<svg viewBox="0 0 24 24" fill="'+(f||['play','pause','next','prev'].includes(k)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>'}
 document.querySelectorAll('[data-i]').forEach(b=>{b.insertAdjacentHTML('afterbegin',icon(b.dataset.i));b.setAttribute('aria-label',b.title)})
-const channels=[
-[0,'零号空间站','本地信号','深空环境','Orbiting Home','通风系统','接收机底噪','你把飞船停在二号气闸。舱内还留着一点空气，头盔里能听见天线转动的声音。接收机的电源键下压着一张纸，背面是十年前的值班表。',50,57,2.7],
-[7,'七号泵站','地球','雨夜工业区','After the Last Train','雨幕','远方铁轨','信号延迟二十年。泵站的窗户彻夜亮着，每隔一段时间，有一班列车经过河面。',31,50,2],
-[18.6,'雾海','格里泽港','晨雾高架','Fogbound','高空风声','机组低鸣','当地清晨五点。雾气淹过了下层住宅区，最早的通勤列车已经开往塔群。',43,54,2.4],
-[27.1,'下行','深井城','第十一层','Below the Surface','风井回声','升降机','升降机铭牌上的最后一层是十一层。轿厢停稳后，你还听得见脚下的列车。',38,49,2.8],
-[32.16,'海洋行星','ELP-032','第四观测站','Tidal Letters','海浪','海岸风声','这颗星球几乎全部被海洋覆盖。观测站已经有三百一十七年无人维护，灯塔至今仍在定时闪烁。',48,73,2.25],
-[88.8,'恒星遗迹','赫利俄斯','戴森球外缘','The Unfinished Sun','遥测噪声','谐振低音','人类离开以后，自动工程船仍然每天校正轨道。最近一次回报里，又有一块采能板完成了安装。',33,50,3.3],
-[101.2,'极光哨所','白夜星','北纬八十度','Polar Dispatch','雪原风声','短波底噪','天线结冰以后，值班员每天都得爬上去敲一遍。交班簿最后一行写着，明早别叫醒我，等太阳出来再说。',46,56,3.2],
-[113.7,'峡谷夜车','赤峡','西线高架','Last Crossing','峡谷长风','车轮声','列车过桥时，车厢里的灯总会暗一下。旧时刻表说，过了这道桥就能看见海。',41,41,2.2],
-[124.4,'雨林水道','青穹','旧温室','Rain Almanac','落雨','泄水口','温室停用的第九年，根系顶开了检修门。现在从门口进去，要沿着水声才能找到路。',49,53,2.65],
-[139.9,'地下菌海','蓝井','地下渡口','Undercurrent','洞风','滴水','摆渡人靠菌伞的明暗辨认水位。今晚亮到了第三排，木屋门口的台阶只剩一级。',39,53,3.65],
-[152.3,'轨道升降港','暮环','赤道缆索','Counterweight','热风','牵引机','上行舱运走了最后一批住户。下行舱里只有一筐从轨道农场寄回来的橘子。',36,55,2.95],
-[188.8,'沉没乐园','潮汐湾','旧游园地','After Closing','水岸晚风','小浪','潮水漫过了售票窗。摩天轮已经停了许多年，每晚闭园前，海面上仍会依次亮起七盏灯。',45,36,2.8],
-[196.13,'高墙之外','白垩星','613 层检修道','Across the Inversion','高空风','拉索低鸣','爬到六百一十三层，雨声突然停了。墙外的风把两条红布吹得笔直。我们试着亮了一下检修灯。隔着一整片云海，远塔也亮了一下。',47,60,3.45],
-[203.4,'暮鲸回游','绯海','浮花崖','Soundings','云上风','鲸鸣','天快黑了，第一头鲸从花崖旁游过。我们把麦克风伸到崖外，耳机里传来两声更小的回应。',41,74,4.1],
-[218.6,'封冻风口','砾川','北坡进气井','Still Blades','山谷风','风道共鸣','值班表上写着每周三清一次雪。风机停转后的第九十七个冬天，雪终于漫过了门槛。',38,49,4.65],
-[247.2,'潮下穹顶','溟星','旧城大浴场','Glass Bells','深水','气泡','海水从穹顶灌进来那天，人们把钟拆走了。现在每天正午，透明的钟又从池底一口一口升起。',48,39,3.85],
-[279.9,'月背监听','弦月','悬挂天文台','Quiet Arc','稀薄气流','接收机','旧天文台的天线始终朝着脚下。把接收器调慢八倍，终于听清了云层里的雷声。',36,76,5.15],
-[301.7,'失落子午环','望星台','南天仪室','Meridian','云层风','铜环共振','刻度上的铜字已经磨平。月亮升到缺口时，隔着云层还能听到对面校时的低音。',43,37,3.8],
-[326.4,'倒悬雨城','晴渊','第七蓄水区','Overflow','瀑布','峡谷风','旱季的最后一晚，城底的三道闸门打开了。山谷里的人把空桶放在院子里，等着明早的雨。',40,41,3.15],
-[355.8,'雾潮灯塔','青屿','外海航标','Green Water','海风','涌浪','航道早已改线。守塔人仍把灯留了一盏，给每年从北方飞回来的鸟。',45,60,4.5],
-[361.08,'食甚','环尘带','内环观测阵列','Corona','太阳风','天线低鸣','日冕观测专线。仅在主星被遮住时开机。',39,54,5.2],
-[377.13,'群星落雪','北穹','雪线天文台','Perseids','山风','雪声','流星监测台共用画面。三座穹顶同时朝北时，能看到整场流星雨。',47,58,3.4],
-[398.47,'未标明的夜面','来源不明','轨道相机','Distant Lights','舱内风声','遥测','遥测时间比本站早二十年。坐标栏是空的。',42,64,4.7]]
+const channels=stations.map(s=>s.info)
 let offset=0,last=5
 const presets=[0,1,4,6,12,13,17,19]
 const lostBand=n=>n===23||n===24
-const expired=[
- ['地球夜面','从渤海往东北，沿着灯火能找到沈阳。'],
- ['月港全景','七号泊位。腊月二十七，年前最后一班回地球的船。']
-]
-expired.forEach(([name,note],i)=>channels.push([410.09+i*.01,name,'信号中断','太阳系','仅接收底噪','接收底噪','短波干扰',note,40,50,4]))
-channels.push(
- [356.4,'大穗原','穗星','北部粮区','Late Harvest','麦浪','高空风','收割机从塔下出发，往东开了十二天，还在同一块田里。',48,65,3.6],
- [357.2,'负三百米的春天','白原','越冬沟七区','First Thaw','风雪','供暖机组','核冬天的第十九年，七区学校申请在沟底增设一门课。孩子们想知道，雪融化以后是什么样子。',43,33,4.9],
- [358.1,'满潮线','沉湾','旧船闸','High Water','远浪','闸室回声','旧海图上，拱顶下方标着三座城镇。今天是这一带水位最低的一天。',45,34,4.2],
- [359.6,'盐湖校时台','余晖','西岸','Sun Marks','晚风','授时长音','每年有两天，太阳会从最后两根标柱之间落下。沿岸各站在这时把钟拨回六点。',50,46,4.5])
 const total=channels.length
 const bandOf=n=>lostBand(n)?23:rare(n)?20:n>=17?17:n>=13?13:n>=6?6:0
 const bandLetter=n=>({0:'A',6:'B',13:'C',17:'D',20:'X',23:'E'})[bandOf(n)]
@@ -86,7 +53,7 @@ function directory(){
  const old=lostRow(23)+lostRow(24)
  function entry(i,no){
   let c=channels[i]
-  return '<button data-n="'+i+'" class="chan '+(i===id?'selected':'')+'"><img alt="" src="'+images[i]+'"><div class="copy"><strong>'+c[1]+'</strong><small>'+String(no).padStart(2,'0')+'　'+(rare(i)?'回放':bandLetter(i))+' · '+c[0].toFixed(2)+' MHz</small></div>'+(i===id?icon('check'):cfg.fav.includes(i)?icon('heart',true):'')+'</button>'
+  return '<button data-n="'+i+'" class="chan '+(i===id?'selected':'')+'"><img loading="lazy" alt="" src="'+(stations[i].thumb||images[i])+'"><div class="copy"><strong>'+c[1]+'</strong><small>'+String(no).padStart(2,'0')+'　'+(rare(i)?'回放':bandLetter(i))+' · '+c[0].toFixed(2)+' MHz</small></div>'+(i===id?icon('check'):cfg.fav.includes(i)?icon('heart',true):'')+'</button>'
  }
  const home='<div class="memo"><small>交班簿　/　最后一页</small><p>掉电后只剩十条。九号和十号已经收不到了，先别擦。换好保险丝，按「搜台」从头扫，收到的记得存。</p></div>'
  const temp=stored(id)?'':'<button class="action primary" id="keep">存台 · '+channels[id][1]+'</button>'
@@ -109,7 +76,7 @@ function search(){
  if(tuning)return
  signalTick()
  const target=incoming()
- if(target<0&&cfg.memory.filter(n=>!rare(n)).length===24){toast('常规频段已扫完');return}
+ if(target<0&&!channels.some((_,n)=>!rare(n)&&!stored(n))){toast('常规频段已扫完');return}
  if(!playing)toggle()
  clearTimeout(notice);$('toast').style.opacity=0
  fold(false);stopScan();clearTimeout(hide)
@@ -200,14 +167,14 @@ function build(){
   scene.wx=gain(bus,0);scene.wind=ctx.createBiquadFilter();scene.wind.type='lowpass'
   w.connect(scene.wind);scene.wind.connect(scene.wx);w.start(0,5.6);scene.sources.push(w);weatherSound()
  }
- const freq=[[430,3000],[1750,98],[680,64],[290,83],[1250,510],[810,48],[490,2650],[370,84],[2230,810],[327,1500],[590,57],[410,1050],[648,73],[470,86],[1010,62],[330,850],[375,55],[680,74],[1640,412],[590,1070],[440,78],[608,2310],[375,65],[1450,480],[620,2300],[1700,480],[810,56],[1030,84],[555,73]][id]
+ const freq=([[430,3000],[1750,98],[680,64],[290,83],[1250,510],[810,48],[490,2650],[370,84],[2230,810],[327,1500],[590,57],[410,1050],[648,73],[470,86],[1010,62],[330,850],[375,55],[680,74],[1640,412],[590,1070],[440,78],[608,2310],[375,65],[1450,480],[620,2300],[1700,480],[810,56],[1030,84],[555,73]][id]||[680,74])
  freq.forEach((f,k)=>{
  if(id===13&&k)return;let node,filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=f
  if(f>90){node=ctx.createBufferSource();node.buffer=ctx.bufferNoise;node.loop=true;node.connect(filter);node.start(0,k*3)}
  else{node=ctx.createOscillator();node.frequency.value=f;node.connect(filter);node.start()}
  let amp=gain(gains[k+1],f<=90?.096:f<500?.68:.39)
  filter.connect(amp)
- const lfo=ctx.createOscillator();lfo.frequency.value=[.09,.051,.11,.23,.148,.076,.071,.115,.126,.052,.095,.16,.058,.068,.087,.12,.041,.069,.105,.084,.061,.085,.11,.036,.067,.127,.064,.084,.041][id]*(k?1.25:1)
+ const lfo=ctx.createOscillator();lfo.frequency.value=([.09,.051,.11,.23,.148,.076,.071,.115,.126,.052,.095,.16,.058,.068,.087,.12,.041,.069,.105,.084,.061,.085,.11,.036,.067,.127,.064,.084,.041][id]||.08)*(k?1.25:1)
  lfo.connect(gain(amp.gain,amp.gain.value*(id===4||id===19?.76:id===12?.55:.24)));lfo.start()
  scene.sources.push(node,lfo)
  })
@@ -248,7 +215,7 @@ function schedule(){
  const root=channels[id][8],unit=channels[id][10]/4
  while(nextTime<now+1.35){
  let j=Math.floor(beat/8)%4
- let n=root+[[0,-5,-9,-7],[0,5,-2,3],[0,-2,-4,-5],[0,-4,-7,-2],[0,4,5,-3],[0,-7,-5,-9],[0,7,4,-5],[0,-2,5,3],[0,2,7,5],[0,-5,3,-2],[0,-3,-5,-7],[0,3,5,-2],[0,-5,2,-3],[0,5,9,7],[0,-5,-2,-7],[0,2,-3,5],[0,-7,-5,2],[0,5,-3,2],[0,3,7,-2],[0,-5,-2,5],[0,5,-5,2],[0,2,-2,7],[0,-2,-5,-7],[],[],[0,5,2,-5],[0,-5,-2,-7],[0,7,5,2],[0,4,7,5]][id][j]
+ let n=root+([[0,-5,-9,-7],[0,5,-2,3],[0,-2,-4,-5],[0,-4,-7,-2],[0,4,5,-3],[0,-7,-5,-9],[0,7,4,-5],[0,-2,5,3],[0,2,7,5],[0,-5,3,-2],[0,-3,-5,-7],[0,3,5,-2],[0,-5,2,-3],[0,5,9,7],[0,-5,-2,-7],[0,2,-3,5],[0,-7,-5,2],[0,5,-3,2],[0,3,7,-2],[0,-5,-2,5],[0,5,-5,2],[0,2,-2,7],[0,-2,-5,-7],[],[],[0,5,2,-5],[0,-5,-2,-7],[0,7,5,2],[0,4,7,5]][id]||[0,5,2,-5])[j]
  let base=gains[0]
  if(beat%8===0){[0,7,14].forEach((k,i)=>note(nextTime+i*.16,n+k,.118-i*.024,base,unit*13))}
  if(beat%3===0||Math.random()<.36){
@@ -302,11 +269,11 @@ function switchTo(n){
  driftStart=performance.now()/1000
  $('freq').textContent=c[0].toFixed(2).padStart(5,'0')+' MHz'
  $('sky').style.setProperty('--pos',c[9]+'%')
- $('still').hidden=lostBand(id);if(!lostBand(id))$('still').src=images[id];video();build();transport();wake();effects()
+ $('still').hidden=lostBand(id);if(lostBand(id))$('still').removeAttribute('src');else $('still').src=images[id];video();build();transport();wake();effects()
 }
 function video(){
  let v=$('vid');v.pause();v.style.opacity=0;v.removeAttribute('src');v.load()
- if(movies[id]&&!cfg.low){v.src=movies[id];v.muted=true;v.play().catch(()=>{})}
+ if(movies[id]&&!cfg.low&&!$('omegaScreen').open&&!document.hidden){v.src=movies[id];v.muted=true;v.play().catch(()=>{})}
 }
 $('vid').onplaying=()=>{$('vid').style.opacity=1}
 const modal=$('modal'),body=$('body')
@@ -448,23 +415,19 @@ const stars=field(715).slice(0,210)
 let anim
 let driftStart=0
 // Frame count / 15 for the four WebMs. Other periods are exact integer oscillations.
-const loopSeconds=[1224,12,32,56,48,358/15,48,48,48,48,48,48,64,72,72,72,72,120,120,120,60,60,60,0,0,72,72,72,72]
+const loopSeconds=stations.map(s=>s.seconds)
 function drawStation(g,w,h,id,t,z){
  g.clearRect(0,0,w,h)
  let scale=Math.max(w/(z.naturalWidth||w),h/(z.naturalHeight||h)),sw=z.naturalWidth*scale,sh=z.naturalHeight*scale
  function point(a,b){return [a*sw-(sw-w)*channels[id][9]/100,b*sh-(sh-h)/2]}
  function light(a,b,r,color,intensity){
  let [x,y]=point(a,b),q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,'rgba('+color+','+intensity+')');q.addColorStop(1,'rgba('+color+',0)');g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2)}
- if(id>=25)openPlains(g,w,h,id,t,z)
- else if(rare(id))rareView(g,w,h,id,t)
- else if(id>=17)weather(g,w,h,id,t)
- else if(id>=13)driftScene(g,w,h,id,t)
- else if(id>=6)landscape(g,w,h,id,t)
+ if(id!==0&&activeScene?.draw)activeScene.draw(g,w,h,id,t,z)
  else if(id===0||id===4){
  const phase=2*Math.PI*(t/loopSeconds[id]%1)
  for(let [a,b,r] of stars){if(b>(id===0?.45:.53))continue;let [x,y]=point(a,b);g.fillStyle='rgba(211,240,255,'+(.4+.37*Math.sin(phase*(1+Math.floor(16*r))+b*800))+')';g.fillRect(x,y,r*2,r*2)}
  if(id===0){
- cabin(g,w,h,t)
+ activeScene?.draw?.(g,w,h,id,t,z)
  }else{
  let k=.5+.5*Math.cos(phase*11);light(.823,.244,sw*.051,'255,181,88',k*.82)
  for(let [a,b,r] of stars){let [x,y]=point(a+.012*Math.sin(phase*8+r*77),.706+b*.29);g.fillStyle='rgba(126,232,255,'+Math.max(0,.36*Math.sin(phase*16+65*r))+')';g.fillRect(x,y,2+r*sw*.024,1)}
@@ -474,9 +437,11 @@ function drawStation(g,w,h,id,t,z){
 function effects(){
  clearTimeout(anim)
  let c=$('fx'),g=c.getContext('2d'),w=c.width=innerWidth,h=c.height=innerHeight
- if($('omegaScreen').open)return
+ if($('omegaScreen').open||document.hidden){dropScene();return}
+ const current=prepareScene(id)
  if(lostBand(id))return offlineRaster(c,g)
- if(cfg.low){if(id===0)cabin(g,w,h,0);return}
+ if(cfg.low){if(id===0)current.draw?.(g,w,h,id,0,$('still'));return}
+ if(!current.ready||(!current.draw&&id!==4))return
  function loop(){
  const t=performance.now()/1000
  drawStation(g,w,h,id,t-driftStart,$('still'))
@@ -484,6 +449,14 @@ function effects(){
  }
  loop()
 }
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)$('vid').pause()
+ else if(movies[id]&&!cfg.low&&!$('omegaScreen').open){
+  if($('vid').hasAttribute('src'))$('vid').play().catch(()=>{})
+  else video()
+ }
+ effects()
+})
 window.onresize=()=>{effects();oscilloscope()}
 const dial=$('dial'),knob=$('knob'),hiss=$('snow')
 let tuning=null,position=cfg.id,lockTimer,noiseControl,scanFilter,lastWheel=0
@@ -644,7 +617,11 @@ function lock(n=0){
  if(change)switchTo(dest)
  position=slots.indexOf(id);crackle(loss);readout();wake()
  const calm=quietMotion.matches||cfg.low
- lockTimer=setTimeout(()=>{
+ const limit=performance.now()+1800
+ lockTimer=setTimeout(function settle(){
+  if(!calm&&activeScene?.id===dest&&(!activeScene.ready||!$('still').complete)&&performance.now()<limit){
+   lockTimer=setTimeout(settle,60);return
+  }
   crackle(0)
   const duration=calm?125:245
   hiss.style.transition='opacity '+duration+'ms ease-out'
@@ -715,4 +692,7 @@ document.addEventListener('click',e=>{if(sweep&&!e.target.closest('#scanKey,#lik
 $('lamp').onclick=()=>{if(incoming()>=0)search();else signalTick()}
 setInterval(signalTick,500)
 document.addEventListener('visibilitychange',signalTick)
-switchTo(id);volume();apply();tick();setInterval(tick,500)
+const sharedSlug=new URLSearchParams(location.hash.slice(1)).get('ch')
+const sharedIndex=stations.findIndex(s=>s.slug===sharedSlug)
+if(sharedIndex<0||rare(sharedIndex))switchTo(id)
+volume();apply();tick();setInterval(tick,500)

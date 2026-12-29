@@ -1,0 +1,9 @@
+{
+ "cabin": [["cabin"], "(g,w,h,n,t)=>cabin(g,w,h,t)"],
+ "landscape": [["surface","summit","scenery"], "landscape"],
+ "drift": [["drift"], "driftScene"],
+ "weather": [["surface","weather"], "weather"],
+ "transient": [["rare"], "rareView"],
+ "plains": [["plains"], "openPlains"],
+ "omega": [["omega"], "(g,w,h,n,t)=>renderOmega(g,plates[0],n,t)"]
+}

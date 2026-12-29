@@ -1,3 +1,4 @@
+const veilSheet=plates[0]
 // C band. Positions are in a 960 x 540 reference viewport. Wrap bodies off screen.
 function driftScene(g,w,h,n,time){
  const S=Math.max(w/960,h/540),V=w/S,X=(960-V)*channels[n][9]/100

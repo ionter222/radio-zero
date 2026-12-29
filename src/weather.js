@@ -1,5 +1,5 @@
 // RGB fields are not pictures. Read density, directional light and turbulence separately.
-const winds=atmosphere.map(src=>{let m=new Image;m.src=src;return m})
+const winds=plates
 const air=document.createElement('canvas');air.width=1024;air.height=256
 const airG=air.getContext('2d',{willReadFrequently:true}),dataBanks=[]
 const bankFrame=airG.createImageData(640,170)
@@ -10,7 +10,7 @@ const pigment=[
  [[40,69,91],[140,203,195]],[[37,66,82],[146,202,184]],[[57,91,103],[170,220,204]]
 ]
 function weather(out,w,h,n,t){
- const sceneIndex=n-17,base=5+3*sceneIndex,g=ctx2,u=t/120%1,A=2*Math.PI*u
+ const sceneIndex=n-17,base=5,g=ctx2,u=t/120%1,A=2*Math.PI*u
  if(!winds.slice(base,base+3).every(m=>m.naturalWidth)||!winds.slice(0,5).every(m=>m.naturalWidth))return
  if(!dataBanks.length)for(let i=0;i<5;i++){
   airG.drawImage(winds[i],0,0);dataBanks.push(airG.getImageData(0,0,1024,256).data)
