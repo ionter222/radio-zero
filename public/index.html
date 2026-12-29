@@ -104,16 +104,21 @@ function rendererFor(key){
  if(sceneFactories.has(key))return Promise.resolve(sceneFactories.get(key))
  if(pendingScripts.has(key))return pendingScripts.get(key)
  const task=new Promise((resolve,reject)=>{
-  const script=document.createElement('script')
-  const end=()=>{
-   script.remove();pendingScripts.delete(key)
-   const factory=sceneFactories.get(key)
-   if(factory)resolve(factory)
-   else reject(new Error('Missing scene: '+key))
+  function attempt(retry){
+   const script=document.createElement('script')
+   const end=()=>{
+    script.remove()
+    const factory=sceneFactories.get(key)
+    if(!factory&&!retry)return attempt(true)
+    pendingScripts.delete(key)
+    if(factory)resolve(factory)
+    else reject(new Error('Missing scene: '+key))
+   }
+   script.onload=script.onerror=end
+   script.src=sceneFiles[key]+(retry?'&retry=1':'')
+   document.head.append(script)
   }
-  script.onload=script.onerror=end
-  script.src=sceneFiles[key]
-  document.head.append(script)
+  attempt(false)
  })
  pendingScripts.set(key,task)
  return task
@@ -132,7 +137,14 @@ function loadRenderer(key,urls,success,failure){
   dispose();console.warn(key,error);failure()
  }
  const timeout=setTimeout(()=>fail('timeout'),20000)
- Promise.all([rendererFor(key),...plates.map(img=>img.decode())]).then(([create])=>{
+ Promise.all([rendererFor(key),...plates.map(async(img,i)=>{
+  try{await img.decode()}
+  catch(error){
+   if(!alive)throw error
+   img.src=urls[i]+'?retry=1'
+   await img.decode()
+  }
+ })]).then(([create])=>{
   if(!alive)return
   clearTimeout(timeout)
   success(create(plates))
