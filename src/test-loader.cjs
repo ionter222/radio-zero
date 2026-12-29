@@ -11,7 +11,7 @@ class Image{
 }
 const dom={createElement:()=>({remove(){},getContext:()=>({createImageData:()=>({})})}),head:{append:s=>{
  scripts.push(s.src)
- setImmediate(()=>{vm.runInContext(read('../public/'+s.src.split("?")[0]),box);s.onload()})
+ setImmediate(()=>{if(s.src.includes('scene-archive')&&!s.src.includes('retry'))return s.onerror();vm.runInContext(read('../public/'+s.src.split("?")[0]),box);s.onload()})
 }}}
 const html=read('../public/index.html')
 const data=html.slice(html.indexOf('const {stations,'),html.indexOf('function field('))
@@ -55,5 +55,6 @@ const drain=()=>new Promise(resolve=>setImmediate(resolve))
   await drain();assert.equal(typeof run('paint'),'function');assert.equal(images.size,1)
   run('session.dispose()');assert.equal(images.size,0)
  }
+ assert.equal(scripts.filter(x=>x.includes('scene-archive')).length,2)
  console.log('OK: cold start, rapid tuning, 29 stations, fallback, resource cleanup, Ω 01/03/10/20 gates')
 })().catch(e=>{console.error(e);process.exitCode=1})
