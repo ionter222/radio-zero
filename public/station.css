@@ -171,3 +171,21 @@ body:has(#desk:not([hidden])){touch-action:none}
 #omegaTitle::after{content:'⌃';opacity:.65}
 #omegaTitle[aria-expanded=true]::after{transform:rotate(180deg)}
 #omegaPanel #omegaTitle{gap:4px;font-size:clamp(11px,3.2vw,13px)}
+
+.bins,.rack{display:grid;gap:5px;margin:9px 0;grid-auto-flow:column;grid-auto-columns:1fr}
+.bins button{font-size:clamp(10px,2.8vw,13px);background:#27282a;color:#c7bca4;border:1px solid #514d44;min-height:38px;padding:3px}
+.bins button[aria-pressed=true],.bins button:hover{color:#ffc279;border-bottom:2px solid #e28753;background:#443124}
+.rack{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));background:#0e0d0c;padding:7px;border:1px solid #494339}
+.rack .cassette{display:flex;justify-content:flex-start;gap:6px;color:#24221f;text-align:left;border:4px solid #302f2b;border-radius:3px;box-shadow:0 2px 1px black;background:repeating-linear-gradient(0deg,#241a1010 0 1px,transparent 1px 4px),#d2c6ac;font-size:clamp(11px,3vw,14px);padding:3px;min-height:44px}
+.cassette b{padding:5px 3px;background:#944738;color:#fff3cd;font:12px monospace}
+.cassette:nth-child(4n+2) b,.cassette:nth-child(4n+3) b{background:#426164}
+.rack .cassette:is(:hover,:focus-visible,[aria-pressed=true]){background:#ffcd89;transform:translateY(-2px)}
+#omegaScreen:not(.vcr) .tapeOnly{display:none}
+#omegaScreen.vcr #omegaPanel{width:min(96%,680px);flex-wrap:wrap;gap:2px 6px}
+.vcr #omegaPanel input{width:15%}
+.vcr #omegaPanel button{padding:4px}
+.vcr #omegaTitle:before{content:'';width:14px;height:14px;border-radius:50%;background:repeating-conic-gradient(#fbba78 0 30deg,#4c372a 30deg 60deg);animation:spool 6s linear infinite}
+@keyframes spool{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.vcr #omegaTitle:before{animation:none}}
+@media(max-width:580px){.vcr #omegaPanel input{width:22%}.vcr #omegaTitle{flex:auto;justify-content:flex-start}.vcr #omegaNext,.vcr #omegaPanel .tapeOnly{flex:1 0 20%}}
+@media(max-aspect-ratio:1/1){.vcr #voidSky{object-fit:contain}}
