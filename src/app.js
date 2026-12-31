@@ -59,8 +59,9 @@ function directory(){
  const temp=stored(id)?'':'<button class="action primary" id="keep">存台 · '+channels[id][1]+'</button>'
  let rows=filter?cfg.memory.map((n,i)=>cfg.fav.includes(n)?entry(n,i<8?i+1:i+3):'').join('')+[23,24].filter(n=>cfg.fav.includes(n)).map(lostRow).join(''):(home+temp+'<button class="action" id="find">搜台　／　寻找新信号</button>'+initial+old+found)
  openBox('list','零号站 · 台表','<div class="group"><button id="all" class="'+(!filter?'active':'')+'">记录 '+(cfg.memory.length+2)+'</button><button id="stars" class="'+(filter?'active':'')+'">收藏 '+cfg.fav.length+'</button></div>'+(rows||'<p>收听已存频道时按「收藏」，可把它留在这里。</p>'))
- body.querySelector('.group').insertAdjacentHTML('beforeend','<button id="omega">⚠ 异常频段</button>')
- $('omega').onclick=omegaList
+ body.querySelector('.group').insertAdjacentHTML('beforeend','<button id="gallery">异境档案</button><button id="omega">⚠ 异常频段</button>')
+ $('gallery').onclick=()=>omegaList(true)
+ $('omega').onclick=()=>omegaList(false)
  $('all').onclick=()=>{filter=false;directory()};$('stars').onclick=()=>{filter=true;directory()}
  if($('find')){$('find').onclick=()=>{closeBox();search()};if(incoming()>=0)$('find').textContent='接收偶发信号'}
  if($('keep'))$('keep').onclick=()=>{writeMemory();directory()}

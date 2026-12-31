@@ -726,7 +726,8 @@
       "poster": "24.webp",
       "renderer": "omega",
       "variant": 1,
-      "hz": 73.42
+      "hz": 73.42,
+      "gallery": true
     },
     {
       "id": 3,
@@ -744,7 +745,8 @@
       "poster": "omega-4.webp",
       "renderer": "archive",
       "variant": 4,
-      "hz": 59
+      "hz": 59,
+      "gallery": true
     },
     {
       "id": 5,
@@ -762,7 +764,8 @@
       "poster": "omega-6.webp",
       "renderer": "archive",
       "variant": 6,
-      "hz": 68
+      "hz": 68,
+      "gallery": true
     },
     {
       "id": 7,
@@ -771,7 +774,8 @@
       "poster": "omega-7.webp",
       "renderer": "archive",
       "variant": 7,
-      "hz": 50
+      "hz": 50,
+      "gallery": true
     },
     {
       "id": 8,
@@ -789,7 +793,8 @@
       "poster": "omega-9.webp",
       "renderer": "archive",
       "variant": 9,
-      "hz": 37
+      "hz": 37,
+      "gallery": true
     },
     {
       "id": 10,
@@ -798,7 +803,8 @@
       "poster": "omega-10.webp",
       "renderer": "archive",
       "variant": 10,
-      "hz": 64
+      "hz": 64,
+      "gallery": true
     },
     {
       "id": 11,
@@ -816,7 +822,8 @@
       "poster": "omega-12.webp",
       "renderer": "archive",
       "variant": 12,
-      "hz": 51
+      "hz": 51,
+      "gallery": true
     },
     {
       "id": 13,
@@ -825,7 +832,8 @@
       "poster": "omega-13.webp",
       "renderer": "archive",
       "variant": 13,
-      "hz": 43
+      "hz": 43,
+      "gallery": true
     },
     {
       "id": 14,
@@ -843,7 +851,8 @@
       "poster": "omega-15.webp",
       "renderer": "archive",
       "variant": 15,
-      "hz": 39
+      "hz": 39,
+      "gallery": true
     },
     {
       "id": 16,
@@ -861,7 +870,8 @@
       "poster": "omega-17.webp",
       "renderer": "archive",
       "variant": 17,
-      "hz": 45
+      "hz": 45,
+      "gallery": true
     },
     {
       "id": 18,
@@ -870,7 +880,8 @@
       "poster": "omega-18.webp",
       "renderer": "archive",
       "variant": 18,
-      "hz": 56
+      "hz": 56,
+      "gallery": true
     },
     {
       "id": 19,
@@ -879,7 +890,8 @@
       "poster": "omega-19.webp",
       "renderer": "archive",
       "variant": 19,
-      "hz": 36
+      "hz": 36,
+      "gallery": true
     },
     {
       "id": 20,
@@ -888,7 +900,8 @@
       "poster": "omega-20.webp",
       "renderer": "archive",
       "variant": 20,
-      "hz": 49
+      "hz": 49,
+      "gallery": true
     },
     {
       "id": 21,
@@ -896,7 +909,8 @@
       "log": "末班车开走后，请取走滚筒里的衣物。\n七号机还在脱水。它的排水管通向天花板。",
       "renderer": "depth",
       "variant": 21,
-      "hz": 50
+      "hz": 50,
+      "gallery": true
     },
     {
       "id": 22,
@@ -904,7 +918,8 @@
       "log": "穹顶外的太阳已经落下。\n温室里每开一朵花，站里的钟就往回走一分钟。",
       "renderer": "depth",
       "variant": 22,
-      "hz": 61
+      "hz": 61,
+      "gallery": true
     },
     {
       "id": 23,
@@ -912,7 +927,8 @@
       "log": "礼堂北墙后有一座废弃的地铁站。\n每当列车进站，最高的那根音管就会吸走一排座椅上的灰。",
       "renderer": "depth",
       "variant": 23,
-      "hz": 39
+      "hz": 39,
+      "gallery": true
     },
     {
       "id": 24,
@@ -920,7 +936,8 @@
       "log": "楼下没有邮局。请将查无此人的信件投入井内。\n今早收到的退件，邮戳比本站的建造日期早了三百年。",
       "renderer": "depth",
       "variant": 24,
-      "hz": 48
+      "hz": 48,
+      "gallery": true
     },
     {
       "id": 25,
@@ -936,7 +953,8 @@
       "log": "赤道环的最后一段已拆除。\n这片星域的日落现由三台起重机轮班维持。",
       "renderer": "depth",
       "variant": 26,
-      "hz": 41
+      "hz": 41,
+      "gallery": true
     },
     {
       "id": 27,
@@ -960,12 +978,13 @@
       "log": "港务局规定，靠岸前必须关闭甲板灯。\n水面上的城市会把亮灯的船误认成空置的楼层。",
       "renderer": "depth",
       "variant": 29,
-      "hz": 38
+      "hz": 38,
+      "gallery": true
     },
     {
       "id": 30,
       "title": "缺席者点阵",
-      "log": "全站三千一百二十块指示灯，每盏对应一名乘客。\n夜班结束前，请等这张脸睡着再断电。",
+      "log": "终端会显示最后一名离站乘客的证件照。\n摄像头已经拆掉了。请别对着屏幕笑。",
       "renderer": "depth",
       "variant": 30,
       "hz": 55

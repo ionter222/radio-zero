@@ -1,11 +1,13 @@
 // Isolated manual receiver. No persistent station id, no previews.
 const anomalies=omegaCatalog.map(s=>s.title)
 const omegaNumber=i=>String(omegaCatalog[i].id).padStart(2,'0')
-function omegaList(){
- openBox('omega','Ω　异常频段','<p class="risk">⚠ 可能含有恐怖画面与压迫性声音。自动搜台已跳过此频段。</p>'+anomalies.map((s,i)=>'<button class="action" data-omega="'+i+'">Ω '+omegaNumber(i)+'　 /　'+s+'</button>').join('')+'<button class="action" id="backList">返回台表</button>')
+function omegaList(gallery=false){
+ const rows=anomalies.map((s,i)=>!!omegaCatalog[i].gallery===gallery?'<button class="action" data-omega="'+i+'">'+(gallery?'◇ ':'Ω ')+omegaNumber(i)+'　 /　'+s+'</button>':'').join('')
+ const intro=gallery?'<p>从旧频段整理出的空城、异星与无人设施。保留原档号，无需口令。</p>':'<p class="risk">⚠ 可能含有恐怖画面与压迫性声音。自动搜台已跳过此频段。</p>'
+ openBox('omega',gallery?'异境档案':'Ω　异常频段 · 怪核',intro+rows+'<button class="action" id="backList">返回台表</button>')
  body.querySelectorAll('[data-omega]').forEach(b=>b.onclick=()=>omegaGate(+b.dataset.omega))
  $('backList').onclick=directory
- modal.scrollTop=0
+ modal.scrollTop=body.scrollTop=0
 }
 function underside(back){
  if(!noteStyles.isConnected)document.head.appendChild(noteStyles)
@@ -14,6 +16,14 @@ function underside(back){
 }
 $('slip').onclick=()=>underside(closeBox)
 function omegaGate(i){
+ if(omegaCatalog[i].gallery){
+  openBox('omega','◇ '+omegaNumber(i)+'　'+anomalies[i],'<p>异境档案　/　'+omegaCatalog[i].log+'</p><button class="action primary" id="receiveArchive">接收画面</button><button class="action" id="archives">返回异境档案</button>')
+  addShare(i)
+  $('receiveArchive').onclick=()=>{closeBox();receiveOmega(i)}
+  $('archives').onclick=()=>omegaList(true)
+  modal.scrollTop=body.scrollTop=0
+  return
+ }
  openBox('warning','Ω '+omegaNumber(i)+'　'+anomalies[i],'<p class="risk">⚠ 恐怖内容警告</p><p>接下来可能出现令人不安的巨型形体、凝视感和持续的低频声。感到不适时，可随时退出。</p><form id="gateForm" autocomplete="off"><label for="gateCode">输入三位接收密码</label><input id="gateCode" type="password" inputmode="numeric" maxlength="3" autocomplete="off"><span role="alert" id="gateError"></span><button class="action risk" type="submit">确认并接收</button></form><button class="action" id="lookBelow">翻看机身底面</button><button class="action" id="decline">取消，返回台表</button>')
  modal.scrollTop=0
  addShare(i)
@@ -58,7 +68,10 @@ function receiveOmega(i){
  clearTimeout(anim);dropScene();$('vid').pause()
  const c=$('voidSky'),g=c.getContext('2d'),entry=omegaCatalog[i]
  g.fillStyle='#030405';g.fillRect(0,0,1280,720)
- $('omegaTitle').textContent='Ω '+omegaNumber(i)+'　'+anomalies[i]
+ s.gallery=!!entry.gallery
+ $('omegaLeave').textContent=s.gallery?'×　返回电台':'×　退出异常频段'
+ $('omegaGain').setAttribute('aria-label',s.gallery?'档案音量':'异常频段音量')
+ $('omegaTitle').textContent=(s.gallery?'◇ ':'Ω ')+omegaNumber(i)+'　'+anomalies[i]
  const log=$('omegaLog'),title=$('omegaTitle')
  log.textContent='观测记录　/　'+omegaCatalog[i].log
  log.hidden=true;title.setAttribute('aria-expanded','false')
@@ -91,8 +104,8 @@ function receiveOmega(i){
   const ac=s.audio=new AudioContext(),out=s.out=ac.createGain()
   out.gain.value=0;out.connect(ac.destination);ac.resume()
   const base=entry.hz,voice=entry.renderer!=='omega'?i%3:entry.variant||0
-  if(entry.renderer!=='omega')archiveNoise(ac,out,entry.id)
-  ;[1,1.017,2.01,3.09+voice*.26,6.03+voice].forEach((ratio,j)=>{
+  if(s.gallery||entry.renderer!=='omega')archiveNoise(ac,out,entry.id===2?6:entry.id)
+  if(!s.gallery)[1,1.017,2.01,3.09+voice*.26,6.03+voice].forEach((ratio,j)=>{
    const o=ac.createOscillator(),level=ac.createGain(),lfo=ac.createOscillator(),mod=ac.createGain()
    o.frequency.value=base*ratio;level.gain.value=[.44,.24,.17,.075,.028][j]
    mod.gain.value=level.gain.value*.75;lfo.frequency.value=(j+1+voice)/60
@@ -111,7 +124,7 @@ function leaveOmega(next=false,restore=true){
  if(restore){video();effects()}
  if(restore){weatherSound();syncPower()}
  if(restore&&s.resume&&!playing)toggle()
- if(next)omegaList()
+ if(next)omegaList(s.gallery)
 }
 $('omegaLeave').onclick=()=>leaveOmega()
 $('omegaNext').onclick=()=>leaveOmega(true)

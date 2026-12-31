@@ -16,9 +16,9 @@ function showInstall(){
 function stationTitle(title=channels[id][1]){document.title=title+' · 零号电台'}
 function channelShare(omega=-1){
  const key=omega<0?slugs[id]:'omega-'+(omega+1)
- const title=omega<0?channels[id][1]:'异常频段 Ω '+omegaNumber(omega)
+ const title=omega<0?channels[id][1]:(omegaCatalog[omega].gallery?'异境档案 ◇ ':'异常频段 Ω ')+omegaNumber(omega)
  const url=new URL(location.href);url.search='';url.hash='ch='+key
- const tip=omega>=0?'链接只会打开恐怖内容警告，仍需输入密码。':rare(id)?'打开后可接收 90 秒。已存台的听众可直接回放。':lostBand(id)?'这条频率已失联，只能收到雪花与底噪。':'打开链接直接调到此台。接入信号后开始播放声音。'
+ const tip=omega>=0&&omegaCatalog[omega].gallery?'打开后选择「接收画面」，无需口令。':omega>=0?'链接只会打开恐怖内容警告，仍需输入密码。':rare(id)?'打开后可接收 90 秒。已存台的听众可直接回放。':lostBand(id)?'这条频率已失联，只能收到雪花与底噪。':'打开链接直接调到此台。接入信号后开始播放声音。'
  openBox('share','分享频率','<p>'+title+'</p><p class="routeInfo">'+tip+'</p>'+(onlineRadio?'<input id="linkOut" readonly aria-label="频道链接"><button class="action route" id="copyLink">复制频道链接</button>'+(navigator.share?'<button class="action" id="sendLink">系统分享</button>':'')+'<p role="status" id="copyStatus" class="routeInfo"></p>'+(location.hostname.endsWith('chatgpt.site')?'<p class="routeInfo">此链接沿用当前站点的访问权限。</p>':''):'<p>本地文件无法生成他人可访问的链接，请在在线版分享。</p>')+'<button class="action" id="shareBack">返回</button>')
  modal.scrollTop=0
  $('shareBack').onclick=()=>omega<0?$('log').onclick():omegaGate(omega)
