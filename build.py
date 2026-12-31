@@ -46,7 +46,7 @@ def scene_bundle():
             if row['renderer'] not in scripts and (not normal or row['renderer'] is not None):
                 raise ValueError(slug)
             files = list(row.get('layers', []))
-            if not normal and row['renderer']=='depth':
+            if not normal and row['renderer'] in ('depth','dream','dusk'):
                 if files or row.get('poster') or row.get('video') or row.get('thumb') or row['variant'] != row['id']:
                     raise ValueError(f'Procedural scene must be asset-free: {slug}')
             elif not normal or index not in (23, 24):
