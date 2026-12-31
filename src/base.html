@@ -180,7 +180,7 @@ body:has(#desk:not([hidden])){touch-action:none}
 <dialog id="omegaScreen" aria-labelledby="omegaTitle">
 <canvas id="voidSky" width="1280" height="720"></canvas>
 <button id="omegaLeave">×　退出异常频段</button>
-<div id="omegaPanel"><button id="omegaTitle" aria-expanded="false" aria-controls="omegaLog"></button><div hidden id="omegaLog"></div><button id="omegaMute">静音</button><input aria-label="异常频段音量" id="omegaGain" type="range" min="0" max="100"><button id="omegaNext">换台</button></div>
+<div id="omegaPanel"><button id="omegaTitle" aria-expanded="false" aria-controls="omegaLog"></button><div hidden id="omegaLog"></div><button id="omegaMute">静音</button><input aria-label="异常频段音量" id="omegaGain" type="range" min="0" max="100"><button class="tapeOnly" id="tapePrev">上一卷</button><button id="omegaNext">换台</button><button class="tapeOnly" id="tapeForward">下一卷</button><button class="tapeOnly" id="tapeLock">上锁</button></div>
 </dialog>
 <dialog id="boot" aria-label="空间站唤醒"><canvas></canvas><span class="serial">RZ–00　/　DEEP SPACE RELAY</span><div class="crest"><!--MARK--><h1>零号电台</h1><div class="eng">RADIO ZERO</div><div class="line"></div><div class="status"></div></div><button id="skipWake">跳过 ›</button></dialog>
 <script>

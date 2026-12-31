@@ -33,13 +33,14 @@ const url=process.argv[2]||'http://127.0.0.1:8765/'
    await p.waitForSelector('#receiveArchive')
    assert.equal(await p.locator('#gateCode').count(),0)
    await p.click('#receiveArchive')
-  }else{
+  }else if(n===1){
    await p.waitForSelector('#gateCode',{timeout:3000})
    assert(!files.includes(poster))
    await p.fill('#gateCode','132')
    await p.click('#gateForm button')
   }
   await p.waitForFunction(()=>darkSession?.timer,undefined,{timeout:4500})
+  assert.equal(await p.locator('#gateCode:visible').count(),0)
   await p.click('#omegaLeave')
   assert(await p.evaluate(()=>!darkSession&&activeScene.id===4))
  }

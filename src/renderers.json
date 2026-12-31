@@ -55,5 +55,17 @@
       "depth"
     ],
     "depthFrame"
+  ],
+  "dream": [
+    [
+      "dream"
+    ],
+    "dreamFrame"
+  ],
+  "dusk": [
+    [
+      "dusk"
+    ],
+    "duskFrame"
   ]
 }

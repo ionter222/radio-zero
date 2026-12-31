@@ -988,6 +988,238 @@
       "renderer": "depth",
       "variant": 30,
       "hz": 55
+    },
+    {
+      "id": 31,
+      "title": "第二次复圆",
+      "log": "每亮起一栋楼，黑斑就缩小一点。",
+      "renderer": "dusk",
+      "variant": 31,
+      "hz": 62
+    },
+    {
+      "id": 32,
+      "title": "引航灯",
+      "log": "灯塔断电那晚，海面替它值了四小时班。",
+      "renderer": "dusk",
+      "variant": 32,
+      "hz": 49
+    },
+    {
+      "id": 33,
+      "title": "净空高度",
+      "log": "今年，供电所又把电线杆锯短了两米。",
+      "renderer": "dusk",
+      "variant": 33,
+      "hz": 37
+    },
+    {
+      "id": 34,
+      "title": "雨天点名",
+      "log": "念到我的名字，队伍中间那把白伞升了起来。",
+      "renderer": "dream",
+      "variant": 34,
+      "hz": 53
+    },
+    {
+      "id": 35,
+      "title": "加座",
+      "log": "每次拔掉插头，电视里就多一把椅子。",
+      "renderer": "dream",
+      "variant": 35,
+      "hz": 47
+    },
+    {
+      "id": 36,
+      "title": "重名文件",
+      "log": "我把「家」拖进回收站。里面已经有三个了。",
+      "renderer": "dream",
+      "variant": 36,
+      "hz": 41
+    },
+    {
+      "id": 37,
+      "title": "深水区",
+      "log": "池底是干的。窗里的水已经漫过了台灯。",
+      "renderer": "dream",
+      "variant": 37,
+      "hz": 68
+    },
+    {
+      "id": 38,
+      "title": "捉迷藏",
+      "log": "我刚数到十，树皮上的结疤就全睁开了。",
+      "renderer": "dream",
+      "variant": 38,
+      "hz": 56
+    },
+    {
+      "id": 39,
+      "title": "视力检查",
+      "log": "医生出去以后，视力表接着问我。",
+      "renderer": "dream",
+      "variant": 39,
+      "hz": 51
+    },
+    {
+      "id": 40,
+      "title": "机身底面",
+      "log": "整栋楼，替我输了一遍口令。",
+      "renderer": "dream",
+      "variant": 40,
+      "hz": 64
+    },
+    {
+      "id": 41,
+      "title": "底片",
+      "log": "照片洗了五次，每次都少一个人。",
+      "renderer": "dream",
+      "variant": 41,
+      "hz": 36
+    },
+    {
+      "id": 42,
+      "title": "停播测试",
+      "log": "屏幕上的指纹，比我的手大了三倍。",
+      "renderer": "dream",
+      "variant": 42,
+      "hz": 58
+    },
+    {
+      "id": 43,
+      "title": "回拨",
+      "log": "我拔了电话线。海那头响起了回铃音。",
+      "renderer": "dream",
+      "variant": 43,
+      "hz": 44
+    },
+    {
+      "id": 44,
+      "title": "下行",
+      "log": "一二〇二室的灯，每隔三个十二楼亮一次。",
+      "renderer": "dream",
+      "variant": 44,
+      "hz": 62
+    },
+    {
+      "id": 45,
+      "title": "谢幕",
+      "log": "我在空剧场试了试麦克风。",
+      "renderer": "dream",
+      "variant": 45,
+      "hz": 49
+    },
+    {
+      "id": 46,
+      "title": "熄灯以后",
+      "log": "灯一直在往下掉，影子却爬到了楼上。",
+      "renderer": "dream",
+      "variant": 46,
+      "hz": 37
+    },
+    {
+      "id": 47,
+      "title": "请等候",
+      "log": "红灯还没结束，湿鞋印已经走到了我脚边。",
+      "renderer": "dream",
+      "variant": 47,
+      "hz": 53
+    },
+    {
+      "id": 48,
+      "title": "潮汐表",
+      "log": "涨潮时，船底那根缆绳会拉紧。",
+      "renderer": "dream",
+      "variant": 48,
+      "hz": 47
+    },
+    {
+      "id": 49,
+      "title": "双向接收",
+      "log": "有人在我刚才调过的频率上，收到了我。",
+      "renderer": "dream",
+      "variant": 49,
+      "hz": 41
+    },
+    {
+      "id": 50,
+      "title": "对楼",
+      "log": "夜班员的卧室朝向太空。\n第一次入睡后，窗外多了一排阳台。第四扇窗里摆着他的椅子。",
+      "renderer": "dream",
+      "variant": 50,
+      "hz": 68
+    },
+    {
+      "id": 51,
+      "title": "找零",
+      "log": "机器不收硬币。\n取走录像带后，值班表少了凌晨三点到四点。",
+      "renderer": "dream",
+      "variant": 51,
+      "hz": 56
+    },
+    {
+      "id": 52,
+      "title": "空座专列",
+      "log": "车内广播只报本站。每过一根电线杆，手环都朝车尾晃一次。\n车门打开时，站台上全是海水。",
+      "renderer": "dream",
+      "variant": 52,
+      "hz": 51
+    },
+    {
+      "id": 53,
+      "title": "候潮栈道",
+      "log": "去岛上的木板，每隔几秒就被潮水擦掉几块。\n退潮时先回来的，是木板上的灯。",
+      "renderer": "dream",
+      "variant": 53,
+      "hz": 64
+    },
+    {
+      "id": 54,
+      "title": "计数室",
+      "log": "码头尽头有一面机械计数墙。\n我闭上眼睛，只有中间三位还在亮。",
+      "renderer": "dream",
+      "variant": 54,
+      "hz": 36
+    },
+    {
+      "id": 55,
+      "title": "逆行雪线",
+      "log": "打开标着 132 的门，门外是雪。\n脚印从避难所一路走到我脚下。我没有出去过。",
+      "renderer": "dream",
+      "variant": 55,
+      "hz": 58
+    },
+    {
+      "id": 56,
+      "title": "闭园铃",
+      "log": "避难所背面有一座霓虹花园。\n灯箱上的花全都笑起来，广播才准许我离开。",
+      "renderer": "dream",
+      "variant": 56,
+      "hz": 44
+    },
+    {
+      "id": 57,
+      "title": "气压琴",
+      "log": "琴键接在休眠舱的呼吸管上。\n我屏住呼吸时，最后一排管子还在响。",
+      "renderer": "dream",
+      "variant": 57,
+      "hz": 62
+    },
+    {
+      "id": 58,
+      "title": "背面来电",
+      "log": "从红色荒原抬头能看见地球。\n耳机里传来我的工号。那边说，该叫我起床了。",
+      "renderer": "dream",
+      "variant": 58,
+      "hz": 49
+    },
+    {
+      "id": 59,
+      "title": "空白带",
+      "log": "醒来时，机芯里多了一卷没有标签的带子。\n计数器倒走了二十四秒，扬声器里传来第一次入睡前的关门声。",
+      "renderer": "dream",
+      "variant": 59,
+      "hz": 37
     }
   ]
 }

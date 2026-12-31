@@ -1,12 +1,35 @@
 // Isolated manual receiver. No persistent station id, no previews.
 const anomalies=omegaCatalog.map(s=>s.title)
 const omegaNumber=i=>String(omegaCatalog[i].id).padStart(2,'0')
+const tapes=omegaCatalog.map((s,i)=>s.gallery?-1:i).filter(i=>i>=0)
+let deckUnlocked=false,tapeBox=Math.floor((tapes.length-1)/10)
+function tapeCode(i){
+ const n=tapes.indexOf(i)
+ return String.fromCharCode(65+Math.floor(n/10))+String(n%10+1).padStart(2,'0')
+}
 function omegaList(gallery=false){
- const rows=anomalies.map((s,i)=>!!omegaCatalog[i].gallery===gallery?'<button class="action" data-omega="'+i+'">'+(gallery?'◇ ':'Ω ')+omegaNumber(i)+'　 /　'+s+'</button>':'').join('')
- const intro=gallery?'<p>从旧频段整理出的空城、异星与无人设施。保留原档号，无需口令。</p>':'<p class="risk">⚠ 可能含有恐怖画面与压迫性声音。自动搜台已跳过此频段。</p>'
- openBox('omega',gallery?'异境档案':'Ω　异常频段 · 怪核',intro+rows+'<button class="action" id="backList">返回台表</button>')
+ if(!gallery)return tapeShelf()
+ const rows=anomalies.map((s,i)=>omegaCatalog[i].gallery?'<button class="action" data-omega="'+i+'">◇ '+omegaNumber(i)+'　 /　'+s+'</button>':'').join('')
+ openBox('omega','异境档案','<p>从旧频段整理出的空城、异星与无人设施。保留原档号，无需口令。</p>'+rows+'<button class="action" id="backList">返回台表</button>')
  body.querySelectorAll('[data-omega]').forEach(b=>b.onclick=()=>omegaGate(+b.dataset.omega))
  $('backList').onclick=directory
+ modal.scrollTop=body.scrollTop=0
+}
+function lockDeck(){
+ deckUnlocked=false
+ if(darkSession)leaveOmega()
+ tapeShelf()
+}
+function tapeShelf(){
+ const boxes=['天线残响','无人值守','倒录信号','夜班梦录']
+ const tabs=boxes.map((label,k)=>'<button data-box="'+k+'" aria-pressed="'+(k===tapeBox)+'">'+String.fromCharCode(65+k)+' '+label+'</button>').join('')
+ const rows=tapes.slice(tapeBox*10,tapeBox*10+10).map(i=>'<button class="cassette" data-tape="'+i+'" aria-pressed="'+(i===darkSession?.index)+'"><b>'+tapeCode(i)+'</b>'+anomalies[i]+'</button>').join('')
+ openBox('omega','VTR–00　/　磁带机','<p class="nightnote">天线拆除后，夜班员仍每天领走一卷空白带。交班表上，录像机的启动时间和他入睡的时间分秒不差。</p><small class="risk">⚠ 恐怖影像与低频声　·　'+(deckUnlocked?'已解锁，刷新后上锁':'已锁定，选带后查看警告')+'</small><div class="bins">'+tabs+'</div><div class="rack">'+rows+'</div><div class="bins"><button id="shelfBack">'+(darkSession?'返回播放':'返回台表')+'</button>'+(darkSession?'<button id="shareTape">分享本卷</button>':'')+(deckUnlocked?'<button id="lockShelf">上锁</button>':'')+'</div>')
+ body.querySelectorAll('[data-box]').forEach(b=>b.onclick=()=>{tapeBox=+b.dataset.box;tapeShelf()})
+ body.querySelectorAll('[data-tape]').forEach(b=>b.onclick=()=>omegaGate(+b.dataset.tape))
+ $('shelfBack').onclick=darkSession?closeBox:directory
+ if(deckUnlocked)$('lockShelf').onclick=lockDeck
+ if(darkSession)$('shareTape').onclick=()=>channelShare(darkSession.index)
  modal.scrollTop=body.scrollTop=0
 }
 function underside(back){
@@ -24,17 +47,19 @@ function omegaGate(i){
   modal.scrollTop=body.scrollTop=0
   return
  }
- openBox('warning','Ω '+omegaNumber(i)+'　'+anomalies[i],'<p class="risk">⚠ 恐怖内容警告</p><p>接下来可能出现令人不安的巨型形体、凝视感和持续的低频声。感到不适时，可随时退出。</p><form id="gateForm" autocomplete="off"><label for="gateCode">输入三位接收密码</label><input id="gateCode" type="password" inputmode="numeric" maxlength="3" autocomplete="off"><span role="alert" id="gateError"></span><button class="action risk" type="submit">确认并接收</button></form><button class="action" id="lookBelow">翻看机身底面</button><button class="action" id="decline">取消，返回台表</button>')
+ tapeBox=Math.floor(tapes.indexOf(i)/10)
+ if(deckUnlocked){closeBox();receiveOmega(i);return}
+ openBox('warning','磁带 '+tapeCode(i)+'　'+anomalies[i],'<p class="risk">⚠ 恐怖内容警告</p><p>接下来可能出现令人不安的巨型形体、凝视感和持续的低频声。感到不适时，可随时退出。</p><form id="gateForm" autocomplete="off"><label for="gateCode">输入三位机身口令</label><input id="gateCode" type="password" inputmode="numeric" maxlength="3" autocomplete="off"><span role="alert" id="gateError"></span><button class="action risk" type="submit">解锁并放入磁带</button></form><button class="action" id="lookBelow">翻看机身底面</button><button class="action" id="decline">返回磁带架</button>')
  modal.scrollTop=0
  addShare(i)
- $('decline').onclick=directory
+ $('decline').onclick=tapeShelf
  $('lookBelow').onclick=()=>underside(()=>omegaGate(i))
  $('gateForm').onsubmit=e=>{
   e.preventDefault()
   if(!modal.open||page!=='warning')return
   const ok=$('gateCode').value==='132';$('gateCode').value=''
-  if(!ok){$('gateError').textContent='密码错误，信号仍被隔离。';$('gateCode').focus();return}
-  closeBox();body.replaceChildren();receiveOmega(i)
+  if(!ok){$('gateError').textContent='口令错误，带仓未解锁。';$('gateCode').focus();return}
+  deckUnlocked=true;closeBox();body.replaceChildren();receiveOmega(i)
  }
 }
 const omegaScreen=$('omegaScreen')
@@ -49,7 +74,7 @@ function archiveNoise(ac,out,id){
   [142,2,.51,12],[1680,.8,.24,2],[198,6,.39,3],[1060,1,.27,7],[165,2,.66,3],
   [464,3,.43,5],[2490,4,.13,6],[872,.8,.42,4],[274,1,.48,2],[122,1,.43,8]
  ]
- const [freq,q,amp,rate]=profiles[id-4]
+ const [freq,q,amp,rate]=profiles[(id-4)%profiles.length]
  const src=ac.createBufferSource(),filter=ac.createBiquadFilter(),level=ac.createGain()
  const buf=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),data=buf.getChannelData(0)
  for(let j=0;j<data.length;j++)data[j]=Math.random()*2-1
@@ -60,26 +85,39 @@ function archiveNoise(ac,out,id){
  mod.connect(depth);depth.connect(level.gain)
  src.connect(filter);filter.connect(level);level.connect(out);mod.start();src.start()
 }
+function ejectTape(s){
+ clearTimeout(s.timer);s.resources?.dispose()
+ if(s.audio)s.audio.close()
+}
 function receiveOmega(i){
- if(darkSession)return
- abortSearch();stopScan()
- const s=darkSession={resume:playing,vol:cfg.vol}
- if(playing)toggle()
- clearTimeout(anim);dropScene();$('vid').pause()
+ const prev=darkSession
+ if(!omegaCatalog[i].gallery&&!deckUnlocked)return
+ if(prev)ejectTape(prev)
+ else{
+  abortSearch();stopScan()
+ }
+ const s=darkSession={index:i,resume:prev?.resume??playing,vol:prev?.vol??cfg.vol,last:prev?.last}
+ if(!prev){
+  if(playing)toggle()
+  clearTimeout(anim);dropScene();$('vid').pause()
+ }
  const c=$('voidSky'),g=c.getContext('2d'),entry=omegaCatalog[i]
  g.fillStyle='#030405';g.fillRect(0,0,1280,720)
  s.gallery=!!entry.gallery
- $('omegaLeave').textContent=s.gallery?'×　返回电台':'×　退出异常频段'
- $('omegaGain').setAttribute('aria-label',s.gallery?'档案音量':'异常频段音量')
- $('omegaTitle').textContent=(s.gallery?'◇ ':'Ω ')+omegaNumber(i)+'　'+anomalies[i]
+ if(!s.gallery)tapeBox=Math.floor(tapes.indexOf(i)/10)
+ omegaScreen.classList.toggle('vcr',!s.gallery)
+ $('omegaNext').textContent=s.gallery?'换台':'选带'
+ $('omegaLeave').textContent=s.gallery?'×　返回电台':'⏏　退带回电台'
+ $('omegaGain').setAttribute('aria-label',s.gallery?'档案音量':'磁带音量')
+ $('omegaTitle').textContent=(s.gallery?'◇ '+omegaNumber(i):tapeCode(i))+'　'+anomalies[i]
  const log=$('omegaLog'),title=$('omegaTitle')
- log.textContent='观测记录　/　'+omegaCatalog[i].log
+ log.textContent=(s.gallery?'观测记录':entry.id>=50?'夜班员录音转写':'带盒附注')+'　/　'+omegaCatalog[i].log
  log.hidden=true;title.setAttribute('aria-expanded','false')
  title.onclick=()=>{log.hidden=!log.hidden;title.setAttribute('aria-expanded',String(!log.hidden))}
  $('omegaPanel').hidden=false
  c.onclick=()=>$('omegaPanel').hidden=!$('omegaPanel').hidden
- stationTitle(anomalies[i]);omegaScreen.showModal();weatherSound(.025);syncPower()
- $('omegaLeave').focus()
+ stationTitle(anomalies[i]);if(!omegaScreen.open)omegaScreen.showModal();weatherSound(.025);syncPower()
+ if(!prev)$('omegaLeave').focus()
  s.resources=loadRenderer(entry.renderer,[entry.poster,...(entry.layers||[])].filter(Boolean),draw=>{
   if(darkSession!==s)return
   const start=performance.now()
@@ -116,8 +154,7 @@ function receiveOmega(i){
 }
 function leaveOmega(next=false,restore=true){
  const s=darkSession;if(!s)return
- darkSession=null;clearTimeout(s.timer);s.resources.dispose();$('omegaTitle').onclick=$('voidSky').onclick=null
- if(s.audio)s.audio.close()
+ darkSession=null;ejectTape(s);$('omegaTitle').onclick=$('voidSky').onclick=null
  $('omegaMute').onclick=$('omegaGain').oninput=null
  $('voidSky').width=1280
  omegaScreen.close();stationTitle()
@@ -127,9 +164,20 @@ function leaveOmega(next=false,restore=true){
  if(next)omegaList(s.gallery)
 }
 $('omegaLeave').onclick=()=>leaveOmega()
-$('omegaNext').onclick=()=>leaveOmega(true)
+function stepTape(d){
+ if(!deckUnlocked||!darkSession||darkSession.gallery||modal.open)return
+ receiveOmega(tapes[(tapes.indexOf(darkSession.index)+d+tapes.length)%tapes.length])
+}
+$('omegaNext').onclick=()=>darkSession?.gallery?leaveOmega(true):tapeShelf()
+$('tapeLock').onclick=lockDeck
+$('tapePrev').onclick=()=>stepTape(-1)
+$('tapeForward').onclick=()=>stepTape(1)
+omegaScreen.onkeydown=e=>{
+ if(e.repeat||e.target.tagName==='INPUT'||e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight')stepTape(e.key==='ArrowLeft'?-1:1)
+}
 omegaScreen.oncancel=e=>{e.preventDefault();leaveOmega()}
-window.addEventListener('pagehide',()=>{leaveOmega(false,false);if(['warning','underside','omega'].includes(page))closeBox();if($('gateCode'))$('gateCode').value=''})
+window.addEventListener('pagehide',()=>{deckUnlocked=false;leaveOmega(false,false);if(['warning','underside','omega'].includes(page))closeBox();if($('gateCode'))$('gateCode').value=''})
 modal.addEventListener('close',()=>{if(!modal.open&&$('gateCode'))$('gateCode').value=''})
 
 document.addEventListener('visibilitychange',()=>{
