@@ -67,5 +67,11 @@
       "dusk"
     ],
     "duskFrame"
+  ],
+  "slowday": [
+    [
+      "slowday"
+    ],
+    "slowFrame"
   ]
 }

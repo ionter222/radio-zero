@@ -10,11 +10,11 @@ let offset=0,last=5
 const presets=[0,1,4,6,12,13,17,19]
 const lostBand=n=>n===23||n===24
 const total=channels.length
-const bandOf=n=>lostBand(n)?23:rare(n)?20:n>=17?17:n>=13?13:n>=6?6:0
-const bandLetter=n=>({0:'A',6:'B',13:'C',17:'D',20:'X',23:'E'})[bandOf(n)]
-const nextBand=()=>({0:6,6:13,13:17,17:cfg.memory.some(rare)?20:23,20:23,23:0})[offset]
+const bandOf=n=>n>=29?29:lostBand(n)?23:rare(n)?20:n>=17?17:n>=13?13:n>=6?6:0
+const bandLetter=n=>({0:'A',6:'B',13:'C',17:'D',20:'X',23:'E',29:'F'})[bandOf(n)]
+const nextBand=()=>({0:6,6:13,13:17,17:cfg.memory.some(rare)?20:23,20:23,23:29,29:0})[offset]
 const stored=n=>lostBand(n)||cfg.memory.includes(n)
-const known=()=>channels.map((c,i)=>i).filter(i=>stored(i)||i===id)
+const known=()=>channels.map((c,i)=>i).filter(i=>stored(i)||i===id||stations[i].renderer==="slowday")
 let slots=[],sweep=null,storageOK=true
 function mapSlots(){
  offset=bandOf(id);slots=known().filter(n=>bandOf(n)===offset)
@@ -57,9 +57,16 @@ function directory(){
  }
  const home='<div class="memo"><small>交班簿　/　最后一页</small><p>掉电后只剩十条。九号和十号已经收不到了，先别擦。换好保险丝，按「搜台」从头扫，收到的记得存。</p></div>'
  const temp=stored(id)?'':'<button class="action primary" id="keep">存台 · '+channels[id][1]+'</button>'
- let rows=filter?cfg.memory.map((n,i)=>cfg.fav.includes(n)?entry(n,i<8?i+1:i+3):'').join('')+[23,24].filter(n=>cfg.fav.includes(n)).map(lostRow).join(''):(home+temp+'<button class="action" id="find">搜台　／　寻找新信号</button>'+initial+old+found)
+ let rows=filter?cfg.memory.map((n,i)=>cfg.fav.includes(n)?entry(n,i<8?i+1:i+3):'').join('')+[23,24].filter(n=>cfg.fav.includes(n)).map(lostRow).join(''):(home+temp+'<button class="action primary" id="slowMenu">慢慢过一天　/　20 个像素频道</button><button class="action" id="find">搜台　／　寻找新信号</button>'+initial+old+found)
  openBox('list','零号站 · 台表','<div class="group"><button id="all" class="'+(!filter?'active':'')+'">记录 '+(cfg.memory.length+2)+'</button><button id="stars" class="'+(filter?'active':'')+'">收藏 '+cfg.fav.length+'</button></div>'+(rows||'<p>收听已存频道时按「收藏」，可把它留在这里。</p>'))
  body.querySelector('.group').insertAdjacentHTML('beforeend','<button id="gallery">异境档案</button><button id="omega">⚠ 磁带机</button>')
+ if($('slowMenu'))$('slowMenu').onclick=()=>{
+  const dayList=stations.filter(s=>s.renderer==='slowday')
+  openBox('slowday','F　/　慢慢过一天',dayList.map((s,j)=>entry(s.id,j+1)).join('')+'<button class="action" id="slowBack">返回台表</button>')
+  body.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{closeBox();lock(+b.dataset.n)})
+  $('slowBack').onclick=directory
+  modal.scrollTop=body.scrollTop=0
+ }
  $('gallery').onclick=()=>omegaList(true)
  $('omega').onclick=()=>omegaList(false)
  $('all').onclick=()=>{filter=false;directory()};$('stars').onclick=()=>{filter=true;directory()}
@@ -132,7 +139,7 @@ let cfg={id:0,cursor:-1,memory:[...presets],vol:57,levels:[],rainVol:34,snowVol:
 try{Object.assign(cfg,JSON.parse(localStorage.radiozero13||'{}'))}catch{}
 // Upgrade only inherited settings once. Later explicit choices, even 0, are retained.
 cfg.levels=channels.map((_,k)=>{
- const defaults=k===0?[80,18,5]:[80,48,24]
+ const defaults=k>=29?[80,23,12]:k===0?[80,18,5]:[80,48,24]
  const old=cfg.levels?.[k]
  return defaults.map((v,i)=>{
   const n=old?.[i]
@@ -168,7 +175,7 @@ function build(){
   scene.wx=gain(bus,0);scene.wind=ctx.createBiquadFilter();scene.wind.type='lowpass'
   w.connect(scene.wind);scene.wind.connect(scene.wx);w.start(0,5.6);scene.sources.push(w);weatherSound()
  }
- const freq=([[430,3000],[1750,98],[680,64],[290,83],[1250,510],[810,48],[490,2650],[370,84],[2230,810],[327,1500],[590,57],[410,1050],[648,73],[470,86],[1010,62],[330,850],[375,55],[680,74],[1640,412],[590,1070],[440,78],[608,2310],[375,65],[1450,480],[620,2300],[1700,480],[810,56],[1030,84],[555,73]][id]||[680,74])
+ const freq=([[430,3000],[1750,98],[680,64],[290,83],[1250,510],[810,48],[490,2650],[370,84],[2230,810],[327,1500],[590,57],[410,1050],[648,73],[470,86],[1010,62],[330,850],[375,55],[680,74],[1640,412],[590,1070],[440,78],[608,2310],[375,65],[1450,480],[620,2300],[1700,480],[810,56],[1030,84],[555,73],[490, 180], [840, 360], [340, 160], [920, 530], [2350, 640], [750, 380], [1100, 350], [1250, 250], [850, 410], [2900, 590], [660, 215], [970, 290], [410, 195], [800, 320], [1560, 430], [1750, 470], [950, 440], [340, 200], [580, 230], [270, 155]][id]||[680,74])
  freq.forEach((f,k)=>{
  if(id===13&&k)return;let node,filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=f
  if(f>90){node=ctx.createBufferSource();node.buffer=ctx.bufferNoise;node.loop=true;node.connect(filter);node.start(0,k*3)}
@@ -514,7 +521,7 @@ function paint(){
  for(let k=0;k<13;k++){g.beginPath();g.ellipse(-12,h*.92,(k+1)*w*.118,(k+1)*h*.125,-.1,0,Math.PI*2);g.strokeStyle='#a65a262e';g.stroke()}
  for(let k=0;k<11;k++)line(0,h*.88,w,k*h*.13-h*.65,'#ab68301c')
  for(let k=1;k<94;k++){g.fillStyle=k%4?'#b97e3a55':'#ffce8599';g.fillRect((k*119.37)%w,((k*k*13.6)%h),1.2,1.2)}
- g.textAlign='left';g.font='10px monospace';g.fillStyle='#e4a964';g.fillText(w>525?(offset===23?'RZ–00   /   EARTH RELAY':offset===20?'RZ–00   /   X BAND':offset===17?'RZ–00   /   CLOUD RELAY':offset===13?'RZ–00   /   TIDAL RELAY':offset?'RZ–00   /   OUTER RELAY':'RZ–00   /   DEEP SPACE RELAY'):(offset===23?'地月中继':offset===20?'窄带接收':offset===17?'云层频段':offset===13?'云海频段':offset?'外环频段':'零号电台'),10,13)
+ g.textAlign='left';g.font='10px monospace';g.fillStyle='#e4a964';g.fillText(w>525?(offset===29?'RZ–00   /   SLOW DAY':offset===23?'RZ–00   /   EARTH RELAY':offset===20?'RZ–00   /   X BAND':offset===17?'RZ–00   /   CLOUD RELAY':offset===13?'RZ–00   /   TIDAL RELAY':offset?'RZ–00   /   OUTER RELAY':'RZ–00   /   DEEP SPACE RELAY'):(offset===23?'地月中继':offset===20?'窄带接收':offset===17?'云层频段':offset===13?'云海频段':offset?'外环频段':'零号电台'),10,13)
  
  let j=Math.floor(position),u=x(position),v=y(j)+(y(Math.min(last,j+1))-y(j))*(position-j)
  if(position>.12){
